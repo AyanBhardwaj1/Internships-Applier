@@ -4,6 +4,9 @@ import { detectATS, NO_SIGNIN_ATS, MAYBE_NO_SIGNIN_ATS } from './util.mjs';
 
 // Quant / HFT / prop trading: browse only, never apply (his rule since 2026-10-14).
 export const QUANT_FIRMS = [
+  // ATS board slugs seen in scans (2026-11-14)
+  'quantiq', 'genevatrading', 'geneva trading', 'old-mission-capital', 'oldmissioncapital', 'pdtpartners', 'pdt partners', 'gardacp', 'garda capital partners',
+  'aquaticcapitalmanagement', 'aquatic capital management', 'hyannisportresearch', 'hpr hyannis port research', 'hyannis port research', 'hpr', 'sevenresearch', 'dvtrading',
   'jane street', 'hudson river trading', 'citadel', 'citadel securities', 'two sigma', 'de shaw', 'd. e. shaw', 'd.e. shaw',
   'jump trading', 'imc', 'imc trading', 'optiver', 'susquehanna', 'sig', 'akuna', 'akuna capital', 'drw', 'five rings',
   'old mission', 'tower research', 'tower research capital', 'virtu', 'virtu financial', 'ctc', 'chicago trading company',
@@ -40,7 +43,7 @@ const HARDWARE_ONLY = /\b(mechanical|electrical|hardware|asic|fpga|rf |analog|pc
 const NON_TECH = /\b(marketing|sales|recruit|hr |human resources|legal|accounting|finance intern|audit|tax|communications|design intern|ux research|content|operations intern|customer success|account exec)\b/i;
 
 const US_STATES = 'AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC';
-const US_LOC = new RegExp(`(,\\s*(${US_STATES})\\b|united states|\\busa?\\b|remote|\\bnyc\\b|\\bsf\\b|san francisco|new york|seattle|austin|boston|chicago|los angeles|bay area|silicon valley)`, 'i');
+const US_LOC = new RegExp(`(,\\s*(${US_STATES})\\b|,\\s*(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|district of columbia)\\b|united states|\\busa?\\b|remote|\\bnyc\\b|\\bsf\\b|san francisco|new york|seattle|austin|boston|chicago|los angeles|bay area|silicon valley)`, 'i');
 const NON_US = /(canada|toronto|vancouver|montreal|london|uk\b|united kingdom|ireland|dublin|germany|berlin|munich|france|paris|india|bangalore|bengaluru|hyderabad|singapore|japan|tokyo|china|shanghai|beijing|hong kong|taiwan|australia|sydney|israel|tel aviv|netherlands|amsterdam|poland|warsaw|spain|madrid|brazil|mexico|switzerland|zurich|sweden|korea|seoul|remote - (canada|uk|eu))/i;
 
 export function isQuant(company, title = '', category = '') {
