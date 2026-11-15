@@ -118,7 +118,7 @@ const COMMANDS = {
   async check() {
     const { fetchDescription, checkEligibility } = await import('../src/eligibility.mjs');
     const prof = profile();
-    const me = { gradYear: prof.education.graduation.year, gradMonth: prof.education.graduation.month, classYear: prof.education.classYear };
+    const me = { gradYear: prof.education.graduation.year, gradMonth: prof.education.graduation.month, classYear: prof.education.classYear, classYears: prof.education.classYearsAllowed };
     const items = flag('queue') ? loadQueue().filter(q => !['submitted', 'skipped', 'closed'].includes(q.status)) : args.map(getItem).filter(Boolean);
     for (const it of items) {
       let r;

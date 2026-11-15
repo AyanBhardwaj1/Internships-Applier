@@ -43,7 +43,10 @@ export function checkEligibility(text, me = { gradYear: 2029, gradMonth: 5, clas
     || t.match(/\b(rising (junior|senior)s?|junior or senior|juniors? and seniors?|completed (your|their)? ?junior year|entering (your|their)? ?senior year)\b/i);
   if (yearReq) {
     const s = yearReq[0].toLowerCase();
-    const allowsMe = me.classYear === 'Freshman' ? /freshm|first[- ]year/.test(s) : me.classYear === 'Sophomore' ? /sophomore/.test(s) && !/rising sophomore/.test(s) : true;
+    // Standing is flexible (first-year by enrollment, junior by credits): any allowed standing that the role accepts counts.
+    const years = me.classYears || [me.classYear];
+    const ok = { Freshman: /freshm|first[- ]year/, Sophomore: /sophomore/, Junior: /junior/, Senior: /\bsenior/ };
+    const allowsMe = /rising senior|completed (your|their)? ?junior year|entering (your|their)? ?senior year/.test(s) ? years.includes('Senior') : years.some(y => ok[y]?.test(s));
     if (!allowsMe) blockers.push(`Class year: "${yearReq[0].trim().slice(0, 80)}"`);
   }
   if (/\b(may|spring) 20(2[0-8])\b[^.]{0,40}\b(graduates?|grads?)\b[^.]{0,20}\b(not|in)eligible/i.test(t)) notes.push('Some grad years excluded; check');
@@ -52,7 +55,7 @@ export function checkEligibility(text, me = { gradYear: 2029, gradMonth: 5, clas
     const coop = sent.match(/\b(beginning|starting|start)\b[^.]{0,30}\b(january|february|march|september|fall|spring)\b[^.]{0,20}20\d\d/i);
     if (coop && !/summer|may|june/i.test(coop[0]) && !/interview|application|offer|recruit/i.test(sent)) { blockers.push(`Starts ${coop[0].trim().slice(0, 60)} (not summer)`); break; }
   }
-  if (/\bare you (currently )?a (rising )?senior\b|have you completed your junior year|entering your senior year/i.test(t) && me.classYear !== 'Senior') blockers.push('Form asks for seniors / completed junior year');
+  if (/\bare you (currently )?a (rising )?senior\b|have you completed your junior year|entering your senior year/i.test(t) && !(me.classYears || [me.classYear]).includes('Senior')) blockers.push('Form asks for seniors / completed junior year');
   if (/close[sd]?|deadline|accepting applications[^.]{0,40}until/i.test(t)) {
     const m = t.match(/(accepting applications|applications? (are )?(open|accepted|reviewed))[^.]{0,80}\b(until|through|by|between|close|deadline)\b[^.]{0,40}/i); if (m) notes.push(m[0].trim().slice(0, 110));
   }

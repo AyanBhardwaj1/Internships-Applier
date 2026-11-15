@@ -22,4 +22,10 @@ t('non-summer start blocks; interview timelines do not', () => {
   assert.ok(blocked('Work full-time, on-site for a minimum of 12 consecutive weeks beginning January, February, or March 2027.'));
   assert.ok(!blocked('Accepting applications online from now to mid-November 2026. Interviews starting in September 2026. Offers out by end of November 2026.'));
 });
+t('flexible standing (first-year or junior by credits) opens sophomore/junior/senior roles, not senior-only', () => {
+  const flex = { gradYear: 2029, gradMonth: 5, classYear: 'Freshman', classYears: ['Freshman', 'Sophomore', 'Junior'] };
+  assert.ok(checkEligibility('Must be a currently-enrolled sophomore, junior or senior at an undergraduate college', flex).ok);
+  assert.ok(!checkEligibility('Are you a Senior? Will you be able to work full time starting in the fall?', flex).ok);
+  assert.ok(!checkEligibility('Expected graduation date between winter 2027 – summer 2028.', flex).ok);
+});
 console.log(`eligibility tests: ${n} passed`);

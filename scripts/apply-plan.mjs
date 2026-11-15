@@ -124,7 +124,7 @@ details summary{cursor:pointer;font-size:.85rem;color:var(--accent)}
   <header>
     <h1>${esc(plan.title)}</h1>
     <p class="lede">${esc(plan.note)} ${total} applications in ${plan.batches.length} batches of at most 7: ${easy} easy (PNC-level), ${total - easy} medium (Expedia-level). Work top to bottom; tick each one after you submit.</p>
-    <ul class="rules"><li>Max 7 tabs at a time</li><li>Grad date: May 2029</li><li>Sponsorship: No</li><li>Never solve a CAPTCHA for you; you tick it</li><li>Checked against your tracker and today's 35 Mac submits</li></ul>
+    <ul class="rules"><li>Max 7 tabs at a time</li><li>Grad date: May 2029</li><li>Class year: first-year or junior by credits</li><li>Sponsorship: No</li><li>Never solve a CAPTCHA for you; you tick it</li><li>Checked against your tracker and today's 35 Mac submits</li></ul>
   </header>
   <div class="filters" role="group" aria-label="Filter by difficulty">
     <button type="button" data-f="all" aria-pressed="true">All</button>

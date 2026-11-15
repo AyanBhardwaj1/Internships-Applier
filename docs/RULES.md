@@ -27,8 +27,12 @@ These are Ayan's standing rules, carried over from the Career-Ops setup on his M
 ## Filling forms
 - **Read the posting before applying (2026-11-14).** Run `./apply check <slug>` (or `--queue`). It reads the posting text and the
   form questions for grad-date windows, class-year limits ("sophomore, junior or senior", "rising senior"), grad-student
-  or PhD-only roles, and co-ops that start outside summer. On Nov 14 it caught 9 postings whose forms didn't ask. Ayan is a
-  first-year graduating May 2029; skip anything that excludes that, never misstate it.
+  or PhD-only roles, and co-ops that start outside summer. On Nov 14 it caught 9 postings whose forms didn't ask. Ayan graduates
+  May 2029; skip any grad-date window that excludes it, and never misstate it.
+- **Class standing is flexible (2026-11-14):** first-year by enrollment, junior by credits, and he can stay at sophomore or
+  freshman standing by taking more classes. Roles limited to sophomores, juniors or seniors are OK; answer the class-year
+  question with the standing the role targets (Freshman, Sophomore or Junior). Senior-only and "completed junior year" roles
+  stay out, and so does anything that starts outside summer (Ayan: "things that require a start date diff, don't do").
 - Use only facts from the resume and `private/profile.json`. Never invent experience.
 - **Graduation is May 2029.** If a form's grad-year options don't include 2029 or later (for example 2027/2028 only),
   leave it blank and flag it. These go to the "Grad 2028" pile for Ayan to decide. Never pick a different year.
