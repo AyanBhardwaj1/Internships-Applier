@@ -114,6 +114,20 @@ const COMMANDS = {
     writeJSON(inboxFile, inbox);
   },
 
+  // Read posting descriptions for grad-window / class-year / grad-only / co-op limits: `check <slug..>` or `check --queue`.
+  async check() {
+    const { fetchDescription, checkEligibility } = await import('../src/eligibility.mjs');
+    const prof = profile();
+    const me = { gradYear: prof.education.graduation.year, gradMonth: prof.education.graduation.month, classYear: prof.education.classYear };
+    const items = flag('queue') ? loadQueue().filter(q => !['submitted', 'skipped', 'closed'].includes(q.status)) : args.map(getItem).filter(Boolean);
+    for (const it of items) {
+      let r;
+      try { r = checkEligibility(`${await fetchDescription(it.url)} ${(it.asks || []).map(a => a.q).join('. ')}`, me); } catch (e) { r = { ok: true, blockers: [], notes: [`could not read posting: ${e.message}`] }; }
+      it.eligibility = { ...r, checkedAt: nowISO() }; saveItem(it);
+      console.log(`${r.ok ? 'ok     ' : 'BLOCKED'} ${it.company} — ${it.title}${r.blockers.length ? ': ' + r.blockers.join('; ') : ''}${r.notes.length ? ` (${r.notes.join('; ')})` : ''}`);
+    }
+  },
+
   // Move candidates into the apply queue: `pick --top 25` or `pick <candidate-id|url> ...`
   async pick() {
     const c = readJSON(P.candidates, { jobs: [] });
@@ -385,6 +399,7 @@ if (!cmd || !COMMANDS[cmd]) {
   status                      tracker summary (live processes)
   track <id|company> <outcome> [note]
   auto [--max-submit N] [--probe N] [--swe] [--none-only] [--dry]  scan → probe CAPTCHA → fill → submit complete ones (default max 7)
+  check <slug..>|--queue      read posting text for grad-year / class-year / grad-only / co-op limits
   add <url..> [--from zero2sudo] [--note "<text>"]   queue links Ayan forwards (rules still apply)
   brief [--days N] [--scan] [--sources devpost,mlh,cerebralvalley,luma] [--json]
                               daily brief: new internships, programs, hackathons, events, outreach

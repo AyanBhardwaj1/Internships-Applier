@@ -1,0 +1,25 @@
+// Posting-text eligibility check, using real snippets from Nov 2026 postings.
+import assert from 'node:assert/strict';
+import { checkEligibility } from '../src/eligibility.mjs';
+const me = { gradYear: 2029, gradMonth: 5, classYear: 'Freshman' };
+const blocked = s => !checkEligibility(s, me).ok;
+let n = 0; const t = (name, fn) => { fn(); n++; };
+t('grad windows that end before May 2029 block; ones that include it pass', () => {
+  assert.ok(blocked('Bachelor’s in Computer Science with an expected graduation date between winter 2027 – summer 2028 (or equivalent experience).'));
+  assert.ok(blocked('undergraduate (or graduate) student with an expected graduation date of December 2027 or Spring 2028 to join'));
+  assert.ok(blocked('Current undergraduates with expected graduation dates in December 2027 - May 2028 who will be seeking full-time work'));
+  assert.ok(blocked("Currently enrolled in a full-time Bachelor's or Master's degree-seeking program with an expected graduation date in Winter 2026/Spring 2027."));
+  assert.ok(!blocked('Pursuing a degree in Computer Science or a related field, graduating 2027 to 2029.'));
+});
+t('class year, grad-only, PhD-only, senior-only form questions', () => {
+  assert.ok(blocked('Must be a currently-enrolled sophomore, junior or senior at an undergraduate college or university'));
+  assert.ok(blocked('Solidigm is seeking talented and motivated graduate students for our Software, Firmware & AI Engineering Internships.'));
+  assert.ok(blocked('Only PhD students will be considered for this position.'));
+  assert.ok(blocked('Are you a Senior? Will you be able to work full time starting in the fall?'));
+  assert.ok(!blocked('Currently enrolled in an undergraduate program at an accredited university.'));
+});
+t('non-summer start blocks; interview timelines do not', () => {
+  assert.ok(blocked('Work full-time, on-site for a minimum of 12 consecutive weeks beginning January, February, or March 2027.'));
+  assert.ok(!blocked('Accepting applications online from now to mid-November 2026. Interviews starting in September 2026. Offers out by end of November 2026.'));
+});
+console.log(`eligibility tests: ${n} passed`);

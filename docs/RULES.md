@@ -25,6 +25,10 @@ These are Ayan's standing rules, carried over from the Career-Ops setup on his M
 - Sierra: only one intern/new-grad application.
 
 ## Filling forms
+- **Read the posting before applying (2026-11-14).** Run `./apply check <slug>` (or `--queue`). It reads the posting text and the
+  form questions for grad-date windows, class-year limits ("sophomore, junior or senior", "rising senior"), grad-student
+  or PhD-only roles, and co-ops that start outside summer. On Nov 14 it caught 9 postings whose forms didn't ask. Ayan is a
+  first-year graduating May 2029; skip anything that excludes that, never misstate it.
 - Use only facts from the resume and `private/profile.json`. Never invent experience.
 - **Graduation is May 2029.** If a form's grad-year options don't include 2029 or later (for example 2027/2028 only),
   leave it blank and flag it. These go to the "Grad 2028" pile for Ayan to decide. Never pick a different year.
