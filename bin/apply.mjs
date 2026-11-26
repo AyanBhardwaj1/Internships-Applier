@@ -79,7 +79,9 @@ const COMMANDS = {
     const lanes = {}; for (const j of r.jobs) lanes[j.lane] = (lanes[j.lane] || 0) + 1;
     console.log(`Scanned ${r.total} active listings → ${JSON.stringify(lanes)}`);
     const top = r.jobs.filter(j => j.ok).slice(0, Number(flag('top', 30)));
-    console.log(fmtTable(top.map(j => ({ score: j.score, company: j.company.slice(0, 26), title: j.title.slice(0, 50), where: (j.locations[0] || '').slice(0, 18), ats: j.ats, hold: j.hold ? 'HOLD' : '' })), ['score', 'company', 'title', 'where', 'ats', 'hold']));
+    const D = { 1: 'easy', 2: 'easy-med', 3: 'medium', 4: 'hard' };
+    const maxD = Number(flag('max-difficulty', 4));
+    console.log(fmtTable(top.filter(j => (j.difficulty || 1) <= maxD).map(j => ({ score: j.score, difficulty: D[j.difficulty] || '', company: j.company.slice(0, 26), title: j.title.slice(0, 50), where: (j.locations[0] || '').slice(0, 18), ats: j.ats, hold: j.hold ? 'HOLD' : '' })), ['score', 'difficulty', 'company', 'title', 'where', 'ats', 'hold']));
   },
 
   // Links Ayan forwards (zero2sudo stories, friends, group chats): `add <url..> [--from zero2sudo] [--note "..."]`.
@@ -386,7 +388,7 @@ async function run(mode) {
 if (!cmd || !COMMANDS[cmd]) {
   console.log(`usage: node bin/apply.mjs <command>
   doctor                      check network + private data
-  scan [--boards] [--top N]   pull Summer 2027 listings, apply rules, show best matches
+  scan [--boards] [--top N] [--max-difficulty 1-4]   pull Summer 2027 listings, apply rules, show best matches
   pick --top N | pick <id..>  add candidates to the apply queue
   queue [--all]               list queued applications
   show <slug>                 full details of one queued application

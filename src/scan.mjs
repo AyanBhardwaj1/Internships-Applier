@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { P, ROOT, readJSON, writeJSON, urlKey, normTitle, normCompany, detectATS, today } from './util.mjs';
 import { classify, quickScore, resumeFor, holdFor } from './rules.mjs';
+import { rate } from './difficulty.mjs';
 
 const SIMPLIFY_URL = 'https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json';
 
@@ -106,7 +107,7 @@ export async function scan({ sources = DEFAULT_SOURCES, maxAgeDays = 120 } = {})
     const p = prevById.get(id);
     out.push({
       id, ...j, ats: detectATS(j.url).ats, lane: tracked ? 'tracked' : c.lane, ok: c.ok && !tracked,
-      reasons: c.reasons, hold: hold ? (hold.why || hold.note) : null, score: quickScore(j), resume: resumeFor(j.title),
+      reasons: c.reasons, hold: hold ? (hold.why || hold.note) : null, score: quickScore(j), resume: resumeFor(j.title), difficulty: rate({ ...j, ats: detectATS(j.url).ats }).level,
       firstSeen: p?.firstSeen || today(),
     });
   }

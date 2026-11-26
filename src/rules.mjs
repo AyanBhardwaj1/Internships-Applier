@@ -6,7 +6,7 @@ import { detectATS, NO_SIGNIN_ATS, MAYBE_NO_SIGNIN_ATS } from './util.mjs';
 export const QUANT_FIRMS = [
   // ATS board slugs seen in scans (2026-11-14)
   'quantiq', 'genevatrading', 'geneva trading', 'old-mission-capital', 'oldmissioncapital', 'pdtpartners', 'pdt partners', 'gardacp', 'garda capital partners',
-  'aquaticcapitalmanagement', 'aquatic capital management', 'hyannisportresearch', 'hpr hyannis port research', 'hyannis port research', 'hpr', 'sevenresearch', 'dvtrading',
+  'aquaticcapitalmanagement', 'aquatic capital management', 'hyannisportresearch', 'hpr hyannis port research', 'hyannis port research', 'hpr', 'sevenresearch', 'transmarketgroup', 'transmarket group', 'dvtrading',
   'jane street', 'hudson river trading', 'citadel', 'citadel securities', 'two sigma', 'de shaw', 'd. e. shaw', 'd.e. shaw',
   'jump trading', 'imc', 'imc trading', 'optiver', 'susquehanna', 'sig', 'akuna', 'akuna capital', 'drw', 'five rings',
   'old mission', 'tower research', 'tower research capital', 'virtu', 'virtu financial', 'ctc', 'chicago trading company',

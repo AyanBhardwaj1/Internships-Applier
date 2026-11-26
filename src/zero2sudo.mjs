@@ -109,6 +109,11 @@ export async function resolvePosting(url) {
       const j = (b.jobs || []).find(x => x.id === d.jobId || (x.jobUrl || '').includes(d.jobId));
       if (j) return { company: d.board, title: j.title, locations: [j.location, ...(j.secondaryLocations || []).map(s => s.location)].filter(Boolean), url, ats: 'ashby' };
     }
+    if (d.ats === 'smartrecruiters' && d.board && d.jobId) {
+      const j = await get(`https://api.smartrecruiters.com/v1/companies/${d.board}/postings/${String(d.jobId).split('-')[0]}`);
+      const l = j.location || {};
+      return { company: j.company?.name || d.board, title: j.name, locations: [[l.city, l.region].filter(Boolean).join(', ') || (l.remote ? 'Remote, US' : '')].filter(Boolean), url, ats: 'smartrecruiters' };
+    }
   } catch (e) { return { url, ats: d.ats, error: e.message }; }
   return { url, ats: d.ats, signIn: !!d.signIn };
 }

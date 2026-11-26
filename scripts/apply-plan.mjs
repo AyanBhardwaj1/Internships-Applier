@@ -9,6 +9,7 @@ import { P, PRIVATE, readJSON } from '../src/util.mjs';
 const planFile = process.argv[2] || path.join(PRIVATE, 'plan', 'plan.json');
 const plan = readJSON(planFile);
 const out = path.join(path.dirname(planFile), 'apply-batches.html');
+const DLABEL = d => ({ easy: 'Easy', 'easy-medium': 'Easy-medium', medium: 'Medium' }[d] || 'Medium');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const RESUME = { swe: 'SWE resume (Ayan_Bhardwaj -- Resume.pdf)', ml: 'ML/AI resume (short-resume-ml-ai-engineering-may-2029.pdf)', pm: 'PM resume (short-resume-product-management-may-2029.pdf)' };
 const STATUS = {
@@ -26,7 +27,8 @@ const card = (it, q) => {
   // Personal details (address etc.) come from the profile at fill time; keep them off the page.
   const answers = Object.entries(q?.overrides || {}).filter(([k]) => !/address|street|zip|phone|legal name/i.test(k));
   const open = (q?.asks || []).filter(a => a.required && !(q.overrides || {})[a.q]);
-  const st = q?.status === 'needs_input' && !open.length ? 'ready' : q?.status;
+  const raw = q?.status === 'handed_to_mac' ? (q.cloudStatus || 'ready') : q?.status;
+  const st = raw === 'needs_input' && !open.length ? 'ready' : raw;
   const [cls, label] = STATUS[st] || ['ask', st || 'unknown'];
   return `<article class="job" data-diff="${esc(it.diff)}" id="j-${esc(it.slug)}">
   <header>
@@ -35,7 +37,7 @@ const card = (it, q) => {
       <h3>${esc(it.name || q?.company || it.slug)}</h3>
       <p class="role">${esc(q?.title || '')}</p>
     </div>
-    <span class="chip ${esc(it.diff)}">${it.diff === 'easy' ? 'Easy' : 'Medium'}</span>
+    <span class="chip ${esc(it.diff)}">${DLABEL(it.diff)}</span>
   </header>
   <dl>
     <div><dt>Where</dt><dd>${esc((q?.locations || [])[0] || '—')}</dd></div>
@@ -52,7 +54,8 @@ const card = (it, q) => {
 
 const queue = new Map(fs.readdirSync(P.queueDir).filter(f => f.endsWith('.json')).map(f => { const q = readJSON(path.join(P.queueDir, f)); return [q.slug, q]; }));
 const total = plan.batches.reduce((a, b) => a + b.items.length, 0);
-const easy = plan.batches.flatMap(b => b.items).filter(i => i.diff === 'easy').length;
+const all = plan.batches.flatMap(b => b.items);
+const easy = all.filter(i => i.diff === 'easy').length, easyMed = all.filter(i => i.diff === 'easy-medium').length;
 const body = plan.batches.map((b, i) => `<section class="batch" id="batch-${i + 1}">
   <div class="bhead"><h2>Batch ${i + 1}</h2><p>${esc(b.why)}</p><span class="prog" data-batch="${i + 1}"></span></div>
   <div class="grid">${b.items.map(it => card(it, queue.get(it.slug))).join('\n')}</div>
@@ -60,7 +63,7 @@ const body = plan.batches.map((b, i) => `<section class="batch" id="batch-${i + 
 
 const backup = (plan.backup || []).length ? `<section class="batch" id="backup">
   <div class="bhead"><h2>Backup list</h2><p>Verified open, not pre-filled. Use these after the batches, still 7 at a time.</p></div>
-  <div class="grid">${plan.backup.map(b => `<article class="job" data-diff="${esc(b.diff)}"><header><div class="head"><h3>${esc(b.company)}</h3><p class="role">${esc(b.title)}</p></div><span class="chip ${esc(b.diff)}">${b.diff === 'easy' ? 'Easy' : 'Medium'}</span></header><p class="why">${esc(b.why)}</p><a class="go" href="${esc(b.url)}" target="_blank" rel="noopener">Open posting</a></article>`).join('\n')}</div>
+  <div class="grid">${plan.backup.map(b => `<article class="job" data-diff="${esc(b.diff)}"><header><div class="head"><h3>${esc(b.company)}</h3><p class="role">${esc(b.title)}</p></div><span class="chip ${esc(b.diff)}">${DLABEL(b.diff)}</span></header><p class="why">${esc(b.why)}</p><a class="go" href="${esc(b.url)}" target="_blank" rel="noopener">Open posting</a></article>`).join('\n')}</div>
 </section>` : '';
 const html = `<title>Apply Batches</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -103,7 +106,7 @@ h1{font-size:1.7rem;margin:0;text-wrap:balance;font-weight:600}
 .done input{width:18px;height:18px;accent-color:var(--accent)}
 .num{font:500 .8rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
 .chip{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
-.chip.easy{background:var(--easy-bg);color:var(--easy)} .chip.medium{background:var(--med-bg);color:var(--med)}
+.chip.easy{background:var(--easy-bg);color:var(--easy)} .chip.easy-medium{background:var(--ask-bg);color:var(--accent)} .chip.medium{background:var(--med-bg);color:var(--med)}
 dl{margin:0;display:grid;gap:2px}
 dl div{display:flex;gap:8px;font-size:.84rem} dt{color:var(--muted);width:56px;flex:none} dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .why{margin:0;font-size:.84rem}
@@ -123,12 +126,13 @@ details summary{cursor:pointer;font-size:.85rem;color:var(--accent)}
 <div class="wrap">
   <header>
     <h1>${esc(plan.title)}</h1>
-    <p class="lede">${esc(plan.note)} ${total} applications in ${plan.batches.length} batches of at most 7: ${easy} easy (PNC-level), ${total - easy} medium (Expedia-level). Work top to bottom; tick each one after you submit.</p>
-    <ul class="rules"><li>Max 7 tabs at a time</li><li>Grad date: May 2029</li><li>Class year: first-year or junior by credits</li><li>Sponsorship: No</li><li>Never solve a CAPTCHA for you; you tick it</li><li>Checked against your tracker and today's 35 Mac submits</li></ul>
+    <p class="lede">${esc(plan.note)} ${total} applications in ${plan.batches.length} batches of at most 7: ${easy} easy (PNC-level), ${easyMed} easy-medium, ${total - easy - easyMed} medium (Expedia-level). Work top to bottom; tick each one after you submit.</p>
+    <ul class="rules"><li>Max 7 tabs at a time</li><li>Grad date: May 2029</li><li>Class year: first-year or junior by credits</li><li>Sponsorship: No</li><li>Never solve a CAPTCHA for you; you tick it</li><li>Checked against everything you and your Mac applied to</li></ul>
   </header>
   <div class="filters" role="group" aria-label="Filter by difficulty">
     <button type="button" data-f="all" aria-pressed="true">All</button>
     <button type="button" data-f="easy" aria-pressed="false">Easy</button>
+    <button type="button" data-f="easy-medium" aria-pressed="false">Easy-medium</button>
     <button type="button" data-f="medium" aria-pressed="false">Medium</button>
   </div>
   ${body}

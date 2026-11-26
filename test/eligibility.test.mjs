@@ -1,6 +1,7 @@
 // Posting-text eligibility check, using real snippets from Nov 2026 postings.
 import assert from 'node:assert/strict';
 import { checkEligibility } from '../src/eligibility.mjs';
+import { rate, makeAppliedMatcher } from '../src/difficulty.mjs';
 const me = { gradYear: 2029, gradMonth: 5, classYear: 'Freshman' };
 const blocked = s => !checkEligibility(s, me).ok;
 let n = 0; const t = (name, fn) => { fn(); n++; };
@@ -27,5 +28,13 @@ t('flexible standing (first-year or junior by credits) opens sophomore/junior/se
   assert.ok(checkEligibility('Must be a currently-enrolled sophomore, junior or senior at an undergraduate college', flex).ok);
   assert.ok(!checkEligibility('Are you a Senior? Will you be able to work full time starting in the fall?', flex).ok);
   assert.ok(!checkEligibility('Expected graduation date between winter 2027 – summer 2028.', flex).ok);
+});
+t('difficulty levels and loose applied-company matching', () => {
+  assert.equal(rate({ company: 'Stripe', title: 'Software Engineer Intern' }).level, 4);
+  assert.equal(rate({ company: 'Samsara', title: 'Software Engineering Intern' }).level, 3);
+  assert.equal(rate({ company: 'Some Regional Utility', title: 'IT Intern' }).level, 1);
+  assert.equal(rate({ company: 'tiny-ai', title: 'Software Engineer Intern', ats: 'ashby', locations: ['San Francisco'] }).level, 2);
+  const m = makeAppliedMatcher(['SharkNinja', 'HP IQ', 'Red Wing Shoe']);
+  assert.ok(m('sharkninjaoperatingllc') && m('hpiq') && m('Red Wing Shoe Company') && !m('Arcesium'));
 });
 console.log(`eligibility tests: ${n} passed`);
