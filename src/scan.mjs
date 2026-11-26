@@ -40,6 +40,19 @@ export async function fromSimplify({ maxAgeDays = 120 } = {}) {
     }));
 }
 
+// zshah101's auto-updated list (exact posting dates; many Workday links are filtered out later by the rules).
+const ZSHAH_URL = 'https://raw.githubusercontent.com/zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships/main/docs/api/jobs.json';
+export async function fromZshah() {
+  const cacheFile = path.join(P.cache, 'zshah-jobs.json');
+  let data;
+  try { data = await fetchJSON(ZSHAH_URL, { timeoutMs: 120000 }); writeJSON(cacheFile, data); }
+  catch (e) { console.error(`[zshah] fetch failed (${e.message}); using cache if present`); data = readJSON(cacheFile, { jobs: [] }); }
+  return (data.jobs || []).filter(x => x.url && /summer 2027/i.test(`${x.season || ''} ${(x.seasons || []).join(' ')} ${x.title}`)).map(x => ({
+    source: 'zshah', company: x.company, title: x.title, url: x.url, locations: [x.location].filter(Boolean), terms: [x.season].filter(Boolean),
+    category: x.category || '', datePosted: Date.parse(x.posted_at || x.first_seen_at) / 1000 || undefined,
+  }));
+}
+
 // Direct job-board APIs (blocked until network allowlist includes the ATS hosts).
 export async function fromBoards() {
   const cfg = readJSON(path.join(ROOT, 'config', 'boards.json'), { greenhouse: [], lever: [], ashby: [] });
@@ -70,7 +83,7 @@ export function trackerIndex(tracker) {
   return { keys, titles, has: j => keys.has(urlKey(j.url)) || titles.has(`${normCompany(j.company)}|${normTitle(j.title)}`) };
 }
 
-export const DEFAULT_SOURCES = ['simplify', 'zero2sudo'];
+export const DEFAULT_SOURCES = ['simplify', 'zshah', 'zero2sudo'];
 
 export async function scan({ sources = DEFAULT_SOURCES, maxAgeDays = 120 } = {}) {
   const tracker = readJSON(P.tracker, { rows: [] });
@@ -78,6 +91,7 @@ export async function scan({ sources = DEFAULT_SOURCES, maxAgeDays = 120 } = {})
   let jobs = [];
   if (sources.includes('simplify')) jobs.push(...await fromSimplify({ maxAgeDays }));
   if (sources.includes('boards')) jobs.push(...await fromBoards());
+  if (sources.includes('zshah')) jobs.push(...await fromZshah().catch(e => (console.error(`[zshah] ${e.message}`), [])));
   if (sources.includes('zero2sudo')) {
     // zero2sudo's public Notion job table (docs/SOURCES.md). Instagram stories are not scraped.
     try { const z = await import('./zero2sudo.mjs'); jobs.push(...z.notionToJobs(await z.fromNotion())); }

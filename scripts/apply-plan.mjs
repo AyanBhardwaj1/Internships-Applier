@@ -40,6 +40,7 @@ const card = (it, q) => {
     <span class="chip ${esc(it.diff)}">${DLABEL(it.diff)}</span>
   </header>
   <dl>
+    <div><dt>Posted</dt><dd>${q?.posted ? `${esc(q.posted)}${(Date.now() - Date.parse(q.posted)) < 7 * 864e5 ? ' <span class="new">new this week</span>' : ''}` : 'date not listed'}</dd></div>
     <div><dt>Where</dt><dd>${esc((q?.locations || [])[0] || '—')}</dd></div>
     <div><dt>Form</dt><dd>${esc(q?.ats || '')}</dd></div>
     <div><dt>Resume</dt><dd>${esc(RESUME[q?.resume] || q?.resume || 'SWE')}</dd></div>
@@ -64,6 +65,11 @@ const body = plan.batches.map((b, i) => `<section class="batch" id="batch-${i + 
 const backup = (plan.backup || []).length ? `<section class="batch" id="backup">
   <div class="bhead"><h2>Backup list</h2><p>Verified open, not pre-filled. Use these after the batches, still 7 at a time.</p></div>
   <div class="grid">${plan.backup.map(b => `<article class="job" data-diff="${esc(b.diff)}"><header><div class="head"><h3>${esc(b.company)}</h3><p class="role">${esc(b.title)}</p></div><span class="chip ${esc(b.diff)}">${DLABEL(b.diff)}</span></header><p class="why">${esc(b.why)}</p><a class="go" href="${esc(b.url)}" target="_blank" rel="noopener">Open posting</a></article>`).join('\n')}</div>
+</section>` : '';
+const fresh = d => d && (Date.now() - Date.parse(d)) < 7 * 864e5 ? ' <span class="new">new this week</span>' : '';
+const macOnly = (plan.macOnly || []).length ? `<section class="batch" id="mac-only">
+  <div class="bhead"><h2>Mac-only roles</h2><p>The cloud can't open these forms (company career sites), so nothing is pre-filled. Easy and newest first; still 7 tabs at a time. Skip any that force you to create an account.</p></div>
+  <div class="grid">${plan.macOnly.map(b => `<article class="job" data-diff="${esc(b.diff)}"><header><div class="head"><h3>${esc(b.company)}</h3><p class="role">${esc(b.title)}</p></div><span class="chip ${esc(b.diff)}">${DLABEL(b.diff)}</span></header><dl><div><dt>Posted</dt><dd>${esc(b.posted || 'date not listed')}${fresh(b.posted)}</dd></div><div><dt>Where</dt><dd>${esc(b.location || '—')}</dd></div><div><dt>Site</dt><dd>${esc(b.host || '')}</dd></div></dl><p class="why">${esc(b.account || '')}</p><a class="go" href="${esc(b.url)}" target="_blank" rel="noopener">Open posting</a></article>`).join('\n')}</div>
 </section>` : '';
 const html = `<title>Apply Batches</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -105,6 +111,7 @@ h1{font-size:1.7rem;margin:0;text-wrap:balance;font-weight:600}
 .done{display:flex;align-items:center;gap:6px;cursor:pointer}
 .done input{width:18px;height:18px;accent-color:var(--accent)}
 .num{font:500 .8rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.new{font-size:.7rem;font-weight:600;color:var(--easy);background:var(--easy-bg);padding:1px 6px;border-radius:999px;margin-left:4px}
 .chip{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
 .chip.easy{background:var(--easy-bg);color:var(--easy)} .chip.easy-medium{background:var(--ask-bg);color:var(--accent)} .chip.medium{background:var(--med-bg);color:var(--med)}
 dl{margin:0;display:grid;gap:2px}
@@ -136,6 +143,7 @@ details summary{cursor:pointer;font-size:.85rem;color:var(--accent)}
     <button type="button" data-f="medium" aria-pressed="false">Medium</button>
   </div>
   ${body}
+  ${macOnly}
   ${backup}
 </div>
 <script>
