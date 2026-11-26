@@ -51,6 +51,8 @@ export function isQuant(company, title = '', category = '') {
   if (/quant/i.test(category)) return true;
   if (/\b(quant(itative)? (trad|research|dev|strat)|trader|trading intern|market making)\b/i.test(title)) return true;
   // whole-name match, or the firm name followed by a corporate suffix ("Jump Trading LLC", "IMC Trading")
+  // Long names also match inside a company string ("HPR (Hyannis Port Research)").
+  if (QUANT_FIRMS.some(q => q.length >= 10 && c.includes(q))) return true;
   return QUANT_FIRMS.some(q => c === q || c.startsWith(q + ' ') && /^(llc|lp|group|trading|capital|securities|financial|investments|partners|markets|co|international)\b/.test(c.slice(q.length + 1)));
 }
 function normFirm(s) { return String(s || '').toLowerCase().replace(/[.,]/g, '').replace(/\s+/g, ' ').trim(); }
