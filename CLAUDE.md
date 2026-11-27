@@ -51,10 +51,12 @@ The scan reads zero2sudo's public Notion job table; the brief lists new Direct C
 
 ## Commands
 `./apply doctor | scan | pick --top N | queue | show <slug> | inspect <slug> | fill <slug|--all> |
-answer <slug> "<question>" "<answer>" | approve <slug> | submit <slug..>|--approved | skip | status | track | brief | add | check | auto | outreach`
+answer <slug> "<question>" "<answer>" | approve <slug> | submit <slug..>|--approved | skip | status | track | brief | add | check | hunt | auto | outreach`
 
 Before handing anything off, run `./apply check <slug..>` (posting-text eligibility: grad window, class year, grad-only,
-non-summer start). Ordered batches of 7 for the Mac: `node scripts/apply-plan.mjs` builds the page from `private/plan/plan.json`.
+non-summer start). Ordered batches of 7 for the Mac: `./apply hunt` finds, checks, queues and pre-fills new roles, then rebuilds
+`private/plan/plan.json` (scripts/build-plan.mjs: easy and newest first, SWE/data/AI ahead of PM/IT) and the page
+(scripts/apply-plan.mjs). Difficulty ratings with sources live in config/difficulty-sourced.json.
 
 Essays: run `./apply inspect <slug>` (or look at `asks` after `fill`), write 2–3 sentences grounded in
 `private/cv.txt` and the JD, save them with `./apply answer`, then `./apply fill <slug>` again.

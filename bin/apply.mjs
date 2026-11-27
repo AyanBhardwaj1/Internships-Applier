@@ -130,6 +130,13 @@ const COMMANDS = {
     }
   },
 
+  // Find, check, queue and pre-fill new roles, then rebuild the batch plan and page (src/hunt.mjs). Never submits.
+  async hunt() {
+    const { hunt } = await import('../src/hunt.mjs');
+    const r = await hunt({ maxNew: Number(flag('max', 14)), freshDays: Number(flag('days', 45)), scan: !flag('no-scan'), fill: !flag('no-fill') });
+    console.log(`hunt: ${r.length} new role(s) queued and pre-filled`);
+  },
+
   // Move candidates into the apply queue: `pick --top 25` or `pick <candidate-id|url> ...`
   async pick() {
     const c = readJSON(P.candidates, { jobs: [] });
@@ -401,6 +408,7 @@ if (!cmd || !COMMANDS[cmd]) {
   status                      tracker summary (live processes)
   track <id|company> <outcome> [note]
   auto [--max-submit N] [--probe N] [--swe] [--none-only] [--dry]  scan → probe CAPTCHA → fill → submit complete ones (default max 7)
+  hunt [--max N] [--days N] [--no-scan] [--no-fill]   find, check, queue, pre-fill new roles; rebuild the batch plan/page
   check <slug..>|--queue      read posting text for grad-year / class-year / grad-only / co-op limits
   add <url..> [--from zero2sudo] [--note "<text>"]   queue links Ayan forwards (rules still apply)
   brief [--days N] [--scan] [--sources devpost,mlh,cerebralvalley,luma] [--json]
