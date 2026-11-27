@@ -18,7 +18,7 @@ export const QUANT_FIRMS = [
 ];
 // Banks / finance firms: scrape-only, needs his explicit OK before filling (his rule). Fintech product cos are fine.
 export const FINANCE_FIRMS = [
-  'iconiq capital', 'iconiqhandshake', 'iconiq',
+  'iconiq capital', 'iconiqhandshake', 'iconiq', 'ep wealth advisors', 'stepstone group', 'icapital network', 'icapital', 'best egg',
   'wells fargo', 'goldman sachs', 'morgan stanley', 'jpmorgan', 'jp morgan', 'bank of america', 'citi', 'citigroup', 'barclays',
   'deutsche bank', 'ubs', 'credit suisse', 'hsbc', 'bnp paribas', 'nomura', 'mizuho', 'td securities', 'rbc', 'bmo', 'cibc',
   'scotiabank', 'blackrock', 'vanguard', 'fidelity', 'charles schwab', 'state street', 'bny', 'northern trust', 'pimco',
@@ -45,7 +45,7 @@ const NON_TECH = /\b(marketing|sales|recruit|hr |human resources|legal|accountin
 
 const US_STATES = 'AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC';
 const US_LOC = new RegExp(`(,\\s*(${US_STATES})\\b|,\\s*(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|district of columbia)\\b|united states|\\busa?\\b|remote|\\bnyc\\b|\\bsf\\b|san francisco|new york|seattle|austin|boston|chicago|los angeles|bay area|silicon valley)`, 'i');
-const NON_US = /(canada|toronto|vancouver|montreal|london|uk\b|united kingdom|ireland|dublin|germany|berlin|munich|france|paris|india|bangalore|bengaluru|hyderabad|singapore|japan|tokyo|china|shanghai|beijing|hong kong|taiwan|australia|sydney|israel|tel aviv|netherlands|amsterdam|poland|warsaw|spain|madrid|brazil|mexico|switzerland|zurich|sweden|korea|seoul|remote - (canada|uk|eu))/i;
+const NON_US = /(colombia|argentina|türkiye|turkiye|turkey|brazil|mexico|chile|peru|philippines|vietnam|indonesia|romania|bucharest|portugal|lisbon|canada|toronto|vancouver|montreal|london|uk\b|united kingdom|ireland|dublin|germany|berlin|munich|france|paris|india|bangalore|bengaluru|hyderabad|singapore|japan|tokyo|china|shanghai|beijing|hong kong|taiwan|australia|sydney|israel|tel aviv|netherlands|amsterdam|poland|warsaw|spain|madrid|brazil|mexico|switzerland|zurich|sweden|korea|seoul|remote - (canada|uk|eu))/i;
 
 export function isQuant(company, title = '', category = '') {
   const c = normFirm(company);
@@ -92,6 +92,7 @@ export function classify(job) {
   if (!WANT_TITLE.test(title)) reasons.push('Not a SWE/AI/data/PM title');
   if (/hardware/i.test(job.category || '') && !/software|firmware|embedded/i.test(title)) reasons.push('Hardware category');
 
+  if (/invitationonly|invite[- ]?only/i.test(job.company || '') || /invitationonly/i.test(job.url || '')) return { ok: false, lane: 'skip', reasons: [...reasons, 'Invitation-only board'] };
   if (ats.signIn) return { ok: false, lane: 'account', reasons: [...reasons, `${ats.ats} requires an account`] };
   const blocking = reasons.filter(r => !/Term not stated/.test(r));
   if (blocking.length) return { ok: false, lane: 'skip', reasons };

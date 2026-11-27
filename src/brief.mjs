@@ -321,7 +321,7 @@ export async function buildBrief({ sinceDays = 1, now = Date.now(), sources } = 
     const newRows = rows.filter(r => { const f = fresh(r); return f && Date.parse(r.edited) > now - 14 * DAY; }).slice(0, 6);
     const recentIssues = issues.filter(i => Date.parse(i.date) > now - 7 * DAY).map(i => ({ ...i, isNew: fresh(i) }));
     writeJSON(B.seen, seen);
-    const inbox = readJSON(path.join(PRIVATE, 'inbox.json'), { items: [] }).items.filter(i => Date.parse(i.at) > now - sinceDays * DAY);
+    const inbox = readJSON(path.join(PRIVATE, 'inbox.json'), { items: [] }).items.filter(i => Date.parse(i.at) > now - sinceDays * DAY && !['research', 'scan', 'test'].includes(i.from));
     const lastEdit = rows.map(r => r.edited).sort().pop() || null;
     z2s = { newRows, recentIssues, inbox, lastEdit, total: rows.length };
   } catch (e) { errors.push(`zero2sudo: ${e.message}`); }
