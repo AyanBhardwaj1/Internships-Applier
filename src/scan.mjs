@@ -83,6 +83,28 @@ export async function fromSpeedy() {
   return parseSpeedy(md);
 }
 
+// vanshb03/Summer2027-Internships (Simplify format). Its links are go.vansh.nyc short links (allowed in the environment since
+// Nov 27), so only recent, active, software-looking Summer rows are resolved to their real posting URL.
+const VANSH_URL = 'https://raw.githubusercontent.com/vanshb03/Summer2027-Internships/dev/.github/scripts/listings.json';
+const VANSH_SW = /software|swe\b|developer|\bdata\b|machine learning|\bml\b|\bai\b|full[- ]?stack|back[- ]?end|front[- ]?end|platform|cloud|devops|web|mobile/i;
+export async function fromVansh({ maxAgeDays = 30, limit = 600 } = {}) {
+  const cacheFile = path.join(P.cache, 'vansh-listings.json');
+  let data;
+  try { data = await fetchJSON(VANSH_URL, { timeoutMs: 120000 }); writeJSON(cacheFile, data); }
+  catch (e) { console.error(`[vanshb03] fetch failed (${e.message}); using cache if present`); data = readJSON(cacheFile, []); }
+  const cutoff = Date.now() / 1000 - maxAgeDays * 86400;
+  const rows = data.filter(x => x.active && x.is_visible !== false && /summer/i.test(x.season || '') && (x.date_posted || 0) >= cutoff && VANSH_SW.test(x.title)).slice(-limit);
+  const resolved = readJSON(path.join(P.cache, 'vansh-resolved.json'), {});
+  const queue = rows.filter(x => !resolved[x.url]);
+  const worker = async () => { for (let x; (x = queue.shift());) {
+    try { const r = await fetch(x.url, { redirect: 'manual', signal: AbortSignal.timeout(12000) }); const loc = r.headers.get('location'); if (loc) resolved[x.url] = loc; } catch {}
+  } };
+  await Promise.all(Array.from({ length: 8 }, worker));
+  writeJSON(path.join(P.cache, 'vansh-resolved.json'), resolved);
+  return rows.filter(x => resolved[x.url]).map(x => ({ source: 'vanshb03', sourceId: x.id, company: x.company_name, title: x.title, url: resolved[x.url],
+    locations: x.locations || [], terms: ['Summer 2027'], category: '', datePosted: x.date_posted, sponsorship: x.sponsorship }));
+}
+
 // Direct job-board APIs (blocked until network allowlist includes the ATS hosts).
 export async function fromBoards() {
   const cfg = readJSON(path.join(ROOT, 'config', 'boards.json'), { greenhouse: [], lever: [], ashby: [] });
@@ -113,7 +135,7 @@ export function trackerIndex(tracker) {
   return { keys, titles, has: j => keys.has(urlKey(j.url)) || titles.has(`${normCompany(j.company)}|${normTitle(j.title)}`) };
 }
 
-export const DEFAULT_SOURCES = ['simplify', 'zshah', 'speedyapply', 'zero2sudo'];
+export const DEFAULT_SOURCES = ['simplify', 'zshah', 'speedyapply', 'vanshb03', 'zero2sudo'];
 
 export async function scan({ sources = DEFAULT_SOURCES, maxAgeDays = 120 } = {}) {
   const tracker = readJSON(P.tracker, { rows: [] });
@@ -121,6 +143,7 @@ export async function scan({ sources = DEFAULT_SOURCES, maxAgeDays = 120 } = {})
   let jobs = [];
   if (sources.includes('simplify')) jobs.push(...await fromSimplify({ maxAgeDays }));
   if (sources.includes('boards')) jobs.push(...await fromBoards());
+  if (sources.includes('vanshb03')) jobs.push(...await fromVansh().catch(e => (console.error(`[vanshb03] ${e.message}`), [])));
   if (sources.includes('speedyapply')) jobs.push(...await fromSpeedy().catch(e => (console.error(`[speedyapply] ${e.message}`), [])));
   if (sources.includes('zshah')) jobs.push(...await fromZshah().catch(e => (console.error(`[zshah] ${e.message}`), [])));
   if (sources.includes('zero2sudo')) {
