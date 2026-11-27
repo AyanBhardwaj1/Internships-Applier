@@ -5,6 +5,8 @@ These are Ayan's standing rules, carried over from the Career-Ops setup on his M
 `src/rules.mjs` and `src/answers.mjs` enforce them in code. Keep this file and the code in sync.
 
 ## What to apply to
+- **Focus (Nov 25 retro with the Mac session):** SWE, data and AI roles first. PM, IT-helpdesk, supply-chain and finance-side
+  roles go to the end of any batch list, and the Mac won't open them by default.
 - **Term: Summer 2027 only.** A "Spring & Summer" posting is fine only if Summer can be picked on the form.
   Fall, Spring-only and Winter co-ops are skipped.
 - **US roles only.**

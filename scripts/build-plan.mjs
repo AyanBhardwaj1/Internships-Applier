@@ -17,8 +17,12 @@ const now = Date.now();
 const key = i => {
   const x = q(i.slug); const age = x.posted ? (now - Date.parse(x.posted)) / 864e5 : 60;
   const fresh = age <= 7 ? 8 : age <= 14 ? 4 : 0;
-  const open = (x.asks || []).filter(a => a.required && !(x.overrides || {})[a.q]).length + (/no_form/.test(x.cloudStatus || x.status) ? 1 : 0);
-  return i.level * 10 - fresh + Math.min(open, 3) * 0.5 + age / 1000;
+  const openAsks = (x.asks || []).filter(a => a.required && !(x.overrides || {})[a.q]);
+  const heavy = openAsks.some(a => /youtube|video|cover letter|transcript|writing|essay|challenge|portfolio/i.test(a.q)) ? 4 : 0;
+  const open = heavy + openAsks.length + (/no_form/.test(x.cloudStatus || x.status) ? 1 : 0);
+  // Nov 25 retro (Ayan + Mac): SWE, data and AI first; PM, IT-helpdesk and finance roles go last.
+  const offFit = /product manag|product strategy|\bpm\b|service desk|helpdesk|network operations|servicenow|finance|consulting/i.test(x.title || '') ? 30 : 0;
+  return offFit + i.level * 10 - fresh + Math.min(open, 3) * 2 + age / 1000;
 };
 live.sort((a, b) => key(a) - key(b));
 const L = { 1: 'easy', 2: 'easy-medium', 3: 'medium' };
