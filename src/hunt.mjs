@@ -26,7 +26,7 @@ function appliedNames() {
 }
 
 export async function hunt({ maxNew = 14, freshDays = 45, scan = true, fill = true, log = console.log } = {}) {
-  if (scan) { const { scan: doScan } = await import('./scan.mjs'); const r = await doScan(); log(`scanned ${r.total} listings`); }
+  if (scan) { const { scan: doScan, DEFAULT_SOURCES } = await import('./scan.mjs'); const r = await doScan({ sources: [...DEFAULT_SOURCES, 'boards'] }); log(`scanned ${r.total} listings (lists + ${'company boards'})`); }
   const c = readJSON(P.candidates, { jobs: [] });
   const prof = readJSON(P.profile);
   const me = { gradYear: prof.education.graduation.year, gradMonth: prof.education.graduation.month, classYear: prof.education.classYear, classYears: prof.education.classYearsAllowed };
