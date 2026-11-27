@@ -18,6 +18,7 @@ export const QUANT_FIRMS = [
 ];
 // Banks / finance firms: scrape-only, needs his explicit OK before filling (his rule). Fintech product cos are fine.
 export const FINANCE_FIRMS = [
+  'iconiq capital', 'iconiqhandshake', 'iconiq',
   'wells fargo', 'goldman sachs', 'morgan stanley', 'jpmorgan', 'jp morgan', 'bank of america', 'citi', 'citigroup', 'barclays',
   'deutsche bank', 'ubs', 'credit suisse', 'hsbc', 'bnp paribas', 'nomura', 'mizuho', 'td securities', 'rbc', 'bmo', 'cibc',
   'scotiabank', 'blackrock', 'vanguard', 'fidelity', 'charles schwab', 'state street', 'bny', 'northern trust', 'pimco',
