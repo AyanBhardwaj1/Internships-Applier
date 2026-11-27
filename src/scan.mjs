@@ -1,5 +1,6 @@
 // Scan sources for Summer 2027 internships, apply rules, de-dupe against the tracker.
 // Sources:
+//   speedyapply – speedyapply/2027-SWE-College-Jobs README tables (direct links, posting age)
 //   simplify  – SimplifyJobs/Summer2027-Internships listings.json via raw.githubusercontent.com (works in the cloud today)
 //   boards    – direct Greenhouse / Lever / Ashby public job-board APIs for companies in config/boards.json
 //               (needs those hosts allowed in the environment's network settings)
@@ -53,6 +54,35 @@ export async function fromZshah() {
   }));
 }
 
+// speedyapply/2027-SWE-College-Jobs README tables (USA internships; direct posting links and an "Age" column).
+const SPEEDY_URL = 'https://raw.githubusercontent.com/speedyapply/2027-SWE-College-Jobs/main/README.md';
+export function parseSpeedy(md, now = Date.now() / 1000) {
+  const out = [];
+  const unit = { h: 3600, d: 86400, w: 7 * 86400, mo: 30 * 86400, y: 365 * 86400 };
+  for (const line of md.split('\n')) {
+    if (!line.startsWith('| <a') && !line.startsWith('| <strong')) continue;
+    const cells = line.split('|').slice(1, -1).map(c => c.trim());
+    if (cells.length < 5) continue;
+    const company = (cells[0].match(/<strong>(.*?)<\/strong>/) || [, cells[0].replace(/<[^>]+>/g, '')])[1].trim();
+    const href = [...line.matchAll(/href="([^"]+)"/g)].map(m => m[1]).find(u => !/imgur|^https?:\/\/(www\.)?[^/]+\/?$/.test(u));
+    if (!company || !href) continue;
+    const age = (cells[cells.length - 1].match(/^(\d+)\s*(h|d|w|mo|y)/) || []);
+    out.push({ source: 'speedyapply', company, title: cells[1].replace(/<[^>]+>/g, '').trim(), url: href.replace(/&amp;/g, '&'),
+      locations: cells[2].replace(/<\/?(br|details|summary)[^>]*>/g, ', ').replace(/<[^>]+>/g, '').split(/,\s*(?=[A-Z][^,]*,\s*[A-Z]{2}\b)|;\s*/).map(s => s.trim()).filter(Boolean),
+      terms: ['Summer 2027'], category: '', datePosted: age[1] ? Math.round(now - Number(age[1]) * unit[age[2]]) : undefined });
+  }
+  return out;
+}
+export async function fromSpeedy() {
+  const cacheFile = path.join(P.cache, 'speedyapply-readme.md');
+  let md;
+  try {
+    const r = await fetch(SPEEDY_URL, { headers: { 'user-agent': 'internships-applier/1.0' } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`); md = await r.text(); fs.writeFileSync(cacheFile, md);
+  } catch (e) { console.error(`[speedyapply] fetch failed (${e.message}); using cache if present`); md = fs.existsSync(cacheFile) ? fs.readFileSync(cacheFile, 'utf8') : ''; }
+  return parseSpeedy(md);
+}
+
 // Direct job-board APIs (blocked until network allowlist includes the ATS hosts).
 export async function fromBoards() {
   const cfg = readJSON(path.join(ROOT, 'config', 'boards.json'), { greenhouse: [], lever: [], ashby: [] });
@@ -83,7 +113,7 @@ export function trackerIndex(tracker) {
   return { keys, titles, has: j => keys.has(urlKey(j.url)) || titles.has(`${normCompany(j.company)}|${normTitle(j.title)}`) };
 }
 
-export const DEFAULT_SOURCES = ['simplify', 'zshah', 'zero2sudo'];
+export const DEFAULT_SOURCES = ['simplify', 'zshah', 'speedyapply', 'zero2sudo'];
 
 export async function scan({ sources = DEFAULT_SOURCES, maxAgeDays = 120 } = {}) {
   const tracker = readJSON(P.tracker, { rows: [] });
@@ -91,6 +121,7 @@ export async function scan({ sources = DEFAULT_SOURCES, maxAgeDays = 120 } = {})
   let jobs = [];
   if (sources.includes('simplify')) jobs.push(...await fromSimplify({ maxAgeDays }));
   if (sources.includes('boards')) jobs.push(...await fromBoards());
+  if (sources.includes('speedyapply')) jobs.push(...await fromSpeedy().catch(e => (console.error(`[speedyapply] ${e.message}`), [])));
   if (sources.includes('zshah')) jobs.push(...await fromZshah().catch(e => (console.error(`[zshah] ${e.message}`), [])));
   if (sources.includes('zero2sudo')) {
     // zero2sudo's public Notion job table (docs/SOURCES.md). Instagram stories are not scraped.

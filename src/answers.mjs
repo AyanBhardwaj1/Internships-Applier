@@ -160,18 +160,18 @@ export const RULES = [
 
   { when: /which (software |engineering )?(team|area|group|track|domain)(\(s\)|s)? .*(interest|prefer)|team preference|areas? of interest/, a: () => ({ choose: ['Open to any team/No strong preference', 'Open to any team', 'No preference', 'No strong preference', 'Any', 'Full Stack', 'Full-stack', 'Backend'] }) },
   // ---- consent
-  { when: /text message|sms|whatsapp|marketing|newsletter|job alerts|future (opportunit|openings)|talent (community|network)/, a: () => ({ check: false, choose: ['No', 'No, I do not consent', 'Decline'] }) },
+  { when: /text message|text me|sms|whatsapp|marketing|newsletter|job alerts|future (opportunit|openings)|talent (community|network)/, a: () => ({ check: false, choose: ['No', 'No, I do not consent', 'Decline'] }) },
   { when: /i (agree|acknowledge|consent|certify|confirm|understand|have read)|privacy (policy|notice)|terms|consent|acknowledg|certif|attest|accurate|true and complete/, a: () => ({ check: true, choose: ['I Acknowledge', 'I agree', 'I Agree', 'Yes', 'Acknowledge', 'I acknowledge', 'Confirm'] }) },
   { when: /signature|sign (here|your name)|type your (full )?name/, a: () => ({ ask: 'E-signature field: he types this himself' }) },
 
   // ---- EEO (voluntary): values come from profile.eeo; anything unset gets a decline option
-  { when: /gender identity|^gender|sex\b|^what is your gender/, a: p => ({ choose: [p.eeo.gender, p.eeo.genderIdentity, ...DECLINE].filter(Boolean) }) },
+  { when: /gender identity|^gender|sex\b|^what is your gender|^what gender/, a: p => ({ choose: [p.eeo.gender, p.eeo.genderIdentity, ...DECLINE].filter(Boolean) }) },
   { when: /transgender/, a: p => ({ choose: [p.eeo.transgender, ...DECLINE].filter(Boolean) }) },
   { when: /sexual orientation|lgbt/, a: p => ({ choose: [p.eeo.sexualOrientation, ...DECLINE].filter(Boolean) }) },
   { when: /\brace\b|ethnicity|ethnic background/, a: p => ({ choose: [p.eeo.raceLong, p.eeo.race, ...(p.eeo.raceAlt || []), ...DECLINE].filter(Boolean) }) },
   { when: /hispanic|latin[oax]/, not: /\brace\b/, a: (p, f) => (f.options || []).some(o => /\b(asian|white|black)\b/i.test(o)) ? { choose: [p.eeo.raceLong, p.eeo.race, ...DECLINE].filter(Boolean) } : ({ choose: p.eeo.hispanic === true ? ['Yes', 'Hispanic or Latino'] : p.eeo.hispanic === false ? ['No', 'Not Hispanic or Latino', 'No, not Hispanic or Latino'] : DECLINE }) },
   { when: /veteran/, a: p => ({ choose: p.eeo.veteran ? [p.eeo.veteran, 'I am not a Protected Veteran', 'Not a protected veteran', 'I am not a veteran', 'No, I am not a veteran', 'No'] : DECLINE }) },
-  { when: /disabilit/, a: p => ({ choose: p.eeo.disability ? [p.eeo.disability, 'No, I do not have a disability', "No, I don't have a disability", 'No'] : DECLINE }) },
+  { when: /disabilit/, a: p => ({ choose: p.eeo.disability ? [p.eeo.disability, 'I do not have a disability and have not had one in the past', 'No, I do not have a disability', "No, I don't have a disability", 'I do not have a disability', 'No'] : DECLINE }) },
   { when: /^(date|today'?s date)$/, a: () => ({ text: new Date().toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' }) }) },
 ];
 
