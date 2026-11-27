@@ -545,6 +545,697 @@
     "https://www.aol.com/news/ai-video-startup-opusclip-raises-160002794.html",
     "https://jobs.ashbyhq.com/opusclip/5875cb24-d27e-4f79-bc2d-a664f5f02298"
    ]
+  },
+  {
+   "company": "Integra FEC",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Boutique Austin economic-consulting/forensic-analytics firm that runs a dedicated intern board and reposts data analyst intern roles for spring, summer and fall (4 Austin intern postings incl. one PhD-only). Recurring cohorts point to volume, but no class size or difficulty data.",
+   "sources": [
+    "https://www.builtinaustin.com/job/summer-data-analyst-intern/6978470",
+    "https://job-boards.greenhouse.io/integrainterns/jobs/5134523008",
+    "https://www.glassdoor.ie/Interview/IntegraFEC-Interview-E750957-RVW103950305.htm"
+   ],
+   "flags": "none (economic consulting on fraud/financial investigations; not a bank or investment firm)"
+  },
+  {
+   "company": "Dedalus Labs",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "YC S25 MCP-gateway startup with ~14-22 staff and an ~$11M seed; 3 SF intern postings. Its ambassador page says it hires 1 growth intern out of each cohort.",
+   "sources": [
+    "https://www.ycombinator.com/companies/dedalus-labs",
+    "https://www.workatastartup.com/jobs/76974",
+    "https://dedaluslabs.ai/ambassadors"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Tenstorrent",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Jim Keller's AI-chip company; ~11 intern postings on its university board (Toronto, Austin, Santa Clara, Boston), mostly hardware/RISC-V/AI software. Glassdoor DV intern interview rated difficult; Dataford puts its interviews at 5.4/10 over 51 reports.",
+   "sources": [
+    "https://www.glassdoor.ca/Interview/Tenstorrent-Interview-E2921474-RVW98160676.htm",
+    "https://job-boards.greenhouse.io/tenstorrentuniversity/jobs/5264424007",
+    "https://dataford.io/interview-guides/tenstorrent"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Lightmatter",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Well-funded photonic-computing company with ~25 intern postings (Boston/Mountain View), paying $43-47/hr for bachelor's. Roles are mostly EE/photonics/silicon, several want grad or PhD students, and some need export-control eligibility.",
+   "sources": [
+    "https://builtin.com/job/reliability-test-intern/7657237",
+    "https://www.dice.com/job-detail/0cfdf8de-deca-4e0a-b054-11261feb6aeb",
+    "https://boards.greenhouse.io/lightmatter/jobs/5474807008"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Addepar",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Wealth-management data platform with ~8 intern postings (NYC, Edinburgh). Glassdoor intern reports describe LeetCode-medium style questions and a small, somewhat disorganized process.",
+   "sources": [
+    "https://www.glassdoor.ca/Interview/Addepar-Software-Engineer-Intern-Interview-Questions-EI_IE423990.0,7_KO8,32.htm",
+    "https://job-boards.greenhouse.io/addepar1/jobs/8927531002"
+   ],
+   "flags": "finance-adjacent: software for wealth/investment managers (not itself a bank or investment firm); review against the finance rule"
+  },
+  {
+   "company": "REGENT",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Seaglider maker that has raised ~$340M (equity+debt) and holds ~$19M in US Marine Corps demonstration contracts; 5 intern postings in North Kingstown, RI. No intern interview data.",
+   "sources": [
+    "https://defence-blog.com/?p=100156",
+    "https://www.regentcraft.com/news/regent-extends-contract-with-u-s-marine-corps-to-demonstrate-seaglider-technology-for-defense-operations",
+    "https://jobs.ashbyhq.com/REGENT/9f25824f-486e-4d3a-b444-116b474619d7"
+   ],
+   "flags": "defense-adjacent: US Marine Corps seaglider contracts (transport craft, not a weapons maker)"
+  },
+  {
+   "company": "CesiumAstro",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Mid-size (101-500) space/defense communications hardware maker with a standing internship page and ~16 intern postings across Austin, Westminster CO, Melbourne FL and El Segundo. No interview difficulty data.",
+   "sources": [
+    "https://www.cesiumastro.com/internships",
+    "https://jobs.lever.co/CesiumAstro/9fcbcbaf-9c95-4d48-b7c8-521ac052ff39"
+   ],
+   "flags": "defense contractor: space and defense communications payloads/satellites (not a weapons maker); some roles may need US-person status"
+  },
+  {
+   "company": "Match Group",
+   "level": 3,
+   "confidence": "high",
+   "evidence": "Match Group's revived Tinder internship ('Tindership') drew 30,000+ applicants for 27 spots (~0.09%), per Fortune/Entrepreneur. Same Lever board covers Tinder/Hinge engineering intern roles.",
+   "sources": [
+    "https://fortune.com/2026/05/08/match-group-ceo-spencer-rascoff-internship-applications-tinder/",
+    "https://www.entrepreneur.com/business-news/tinder-revived-internship-received-30000-applications",
+    "https://jobs.lever.co/matchgroup/54a814d1-9a73-43d7-a266-c933ffd99ce3"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Tinder",
+   "level": 3,
+   "confidence": "high",
+   "evidence": "2026 Tindership cohort: 30,000+ applicants for 27 spots (~0.09%). Glassdoor intern loops use HackerRank/LC-medium coding plus behavioral rounds; 5 SWE/DS/ML intern postings.",
+   "sources": [
+    "https://www.entrepreneur.com/business-news/tinder-revived-internship-received-30000-applications",
+    "https://www.glassdoor.com/Interview/Tinder-Interview-E916118-RVW56307206.htm",
+    "https://jobs.lever.co/matchgroup/f0e29495-4dd2-4bc5-9ceb-31d36f0b5a9d"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Esri",
+   "level": 2,
+   "confidence": "medium",
+   "evidence": "GIS software company that hires roughly 100+ interns each summer (Esri University Programs blog); Extern counted 22 US intern postings live on 2026-11-11. 12-week program, applications Sept-Dec.",
+   "sources": [
+    "https://community.esri.com/t5/esri-young-professionals-network-blog/navigating-esri-s-student-programs/ba-p/1349319",
+    "https://www.extern.com/post/esri-internship-guide",
+    "https://job-boards.greenhouse.io/studentprogram/jobs/5286753007"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Nuro",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Well-known autonomous-vehicle company with only 2-3 intern postings (data science, vehicle reliability, AI platform). Glassdoor reports recruiter screen plus live LC-medium coding.",
+   "sources": [
+    "https://www.glassdoor.com/Interview/Nuro-Interview-E1550693-RVW98181287.htm",
+    "https://nuro.ai/careersitem?gh_jid=7594577"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Rivian and VW",
+   "level": 2,
+   "confidence": "medium",
+   "evidence": "Rivian-VW joint venture (RV Tech) with a large intern footprint: ~44 intern postings across Palo Alto, Irvine, Champaign Research Park, Plymouth MI and Vancouver, including fall co-ops. No class size or intern difficulty data found.",
+   "sources": [
+    "https://jobs.ashbyhq.com/rivianvw.tech/3f314ca7-978e-4ad6-b527-0487a9a9598c",
+    "https://careers.rivian.com/jobs/29852",
+    "https://www.builtinchicago.org/job/electromechanical-design-engineering-intern-fall-2026/9968335"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Rhoda AI",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Robotics foundation-model startup that exited stealth with a $450M Series A at ~$1.7B (Mar 2026); ~60-73 staff and 5 intern postings in Mountain View. Very high bar implied by funding/brand.",
+   "sources": [
+    "https://www.robotics247.com/article/rhoda-ai-exits-stealth-mode-with-450m-series-a",
+    "https://siliconangle.com/2026/03/10/rhoda-ai-raises-450m-build-foundational-robotics-models-learn-internet-videos/",
+    "https://jobs.ashbyhq.com/rhoda-ai/2de33083-782f-489e-9b91-f40761a36bf4"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Metalenz",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Harvard-spinout metasurface optics company with ~36-46 employees ($30M Series B) and 3 intern postings in Boston (camera software, meta-optics, metrology). Small team with few openings.",
+   "sources": [
+    "https://builtin.com/company/metalenz",
+    "https://www.intelcapital.com/metalenz-raises-30-million-series-b-led-by-neotribe-ventures-to-address-fast-growing-demand-for-its-breakthrough-metasurface-optics/",
+    "https://jobs.ashbyhq.com/metalenz/979c12dd-e71a-41b5-9c5f-a0d7204a22f6"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "CarGurus",
+   "level": 2,
+   "confidence": "medium",
+   "evidence": "Public Boston auto-marketplace with a structured 10-12 week summer intern program and ~8 intern postings (PM, data, platform engineering). No published class size or intern interview data.",
+   "sources": [
+    "https://careers.cargurus.com/?p=840",
+    "https://job-boards.greenhouse.io/ecjobb/jobs/8230777"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Mercor",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Fast-growing AI hiring/data startup in SF with ~6 intern postings (SWE, research, data science). Reports describe a recruiter call, AI-bot interview, phone screen and virtual super day.",
+   "sources": [
+    "https://www.tryexponent.com/experiences/mercor-software-engineer-interview-d5257b",
+    "https://www.glassdoor.com/Interview/Mercor-Interview-E9031572-RVW103570957.htm",
+    "https://jobs.ashbyhq.com/mercor/11516609-e54b-4087-87c2-e84a8bafbb5a"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Haize Labs",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "NYC AI red-teaming startup with ~10-14 employees (Built In/PitchBook) and a single SWE intern posting; one unconfirmed report says it was acquired in Sept 2026.",
+   "sources": [
+    "https://builtin.com/company/haize-labs",
+    "https://pitchbook.com/profiles/company/593588-89",
+    "https://job-boards.greenhouse.io/haizelabs/jobs/4685944008"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "NewsBreak",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Local-news app company in Mountain View that runs several intern tracks at once (Nearby AI program, AI development, agent RL research, product/growth engineering) at $30-70/hr. No interview difficulty data.",
+   "sources": [
+    "https://job-boards.greenhouse.io/newsbreak/jobs/4712896006",
+    "https://www.dice.com/job-detail/00646274-308e-4a1c-9bf6-6e2e780258b5"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Xcimer Energy",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Laser-fusion startup in Denver ($100M Series A, 2024) with a single Summer 2027 computational/software intern posting. Headcount estimates range 11-131.",
+   "sources": [
+    "https://www.businesswire.com/news/home/20240604168571/en/Xcimer-Raises-100-Million-to-Put-Inertial-Fusion-Energy-on-Path-to-Commercialization",
+    "https://jobs.lever.co/xcimer/fee9965c-8040-4614-8fd1-10bddfe3b911"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "fab2",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Jim Keller/Sam Zeloof chipmaking startup (formerly Atomic Semi), ~84-105 employees, reportedly a $500M Series A; ~17 intern postings in SF/Austin. Many postings, but elite founders and deep-tech roles suggest a high bar.",
+   "sources": [
+    "https://www.tomshardware.com/tech-industry/atomic-semi-rebrands-as-fab2-and-shifts-operations-to-texas",
+    "https://www.citybiz.co/article/906156/fab2-raises-500m-to-build-compact-chipmaking-facilities/",
+    "https://jobs.ashbyhq.com/fab2/947338ca-e135-4398-9aa3-79e131bc03d5"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Hyphenate",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Founding-team-stage NYC startup building AI agents for accounting teams; one SWE intern posting. Little public data.",
+   "sources": [
+    "https://freefellow.org/jobs/j/8ebf547d-37b1-4380-9cc8-badbe6e612a2/accounting-consultant-founding-team-new-york-c058b05f5c7ecbcb7ad7c2901f3ab61e",
+    "https://jobs.ashbyhq.com/hyphenate/3ff6e57d-5430-4836-b6f0-19044d8ee6d8"
+   ],
+   "flags": "none (accounting software; not a finance/investment firm)"
+  },
+  {
+   "company": "The Nuclear Company",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Nuclear developer running a 12-week DC intern program with ~9 Spring/Summer 2027 postings (SWE, AI/ML, data science) at ~$25/hr plus housing stipend. Onsite 5 days, US-person required for DC roles.",
+   "sources": [
+    "https://www.extern.com/post/the-nuclear-company-internship-guide",
+    "https://job-boards.greenhouse.io/thenuclearcompany/jobs/5383236008",
+    "https://jobs.eclipse.capital/companies/the-nuclear-company/jobs/89214470-summer-2027-ai-ml-engineering-intern"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Clera",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Tiny SF startup (name shared by several companies; postings suggest a YC-backed seed-stage team) with 1-2 founding-engineer intern postings. Very thin evidence.",
+   "sources": [
+    "https://jobs.ashbyhq.com/Clera/42992916-9ca1-48ca-9378-f4a13ea3733d",
+    "https://join.com/companies/getclera/16235631-founding-engineer-intern-ai-start-up-from-hackerhouses-in-latam"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Strava",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Popular consumer fitness app; ~5 SF SWE/ML intern postings. Glassdoor rates its intern interview 2.8/5 on only 4 reports (React/Android coding + behavioral), but strong brand and few seats.",
+   "sources": [
+    "https://www.glassdoor.com/Interview/Strava-Interview-E715765-RVW98332870.htm",
+    "https://jobs.ashbyhq.com/Strava/96968b02-dde9-4e0d-b6a8-d2363f550126"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "NBCUniversal",
+   "level": 2,
+   "confidence": "medium",
+   "evidence": "Very large structured program: 400+ summer 2026 interns from 150+ universities across 13 locations (500+ in 2024), with ~17 tech/data intern postings. Popular brand keeps it from being easy.",
+   "sources": [
+    "https://www.nbcuniversal.com/article/how-nbcuniversals-summer-interns-are-shaping-their-future",
+    "https://nbcunicareers.com/mediatech/internship-program",
+    "https://jobs.smartrecruiters.com/NBCUniversal3/744000121842437"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Samsara",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Public IoT company; Glassdoor SWE interviews rated average difficulty (101 ratings), with intern reports of LC medium/hard coding and a 4-question OA. Only ~5 intern/co-op postings.",
+   "sources": [
+    "https://www.glassdoor.ca/Interview/Samsara-Interview-E1169265-RVW68460108.htm",
+    "https://www.1point3acres.com/interview/thread/1019662",
+    "https://www.samsara.com/company/careers/roles/8082091"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Reliable Robotics",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Autonomous-aviation unicorn (>$380M raised, $1B+ valuation, ~180-250 staff) with ~5 intern postings in Mountain View (flight software, avionics, FPGA). No intern interview data.",
+   "sources": [
+    "https://thenextweb.com/news/reliable-robotics-115m-1bn-valuation-autonomous-flight",
+    "https://aviationweek.com/aerospace/advanced-air-mobility/reliable-robotics-secures-160m-new-funding",
+    "https://jobs.ashbyhq.com/reliable-robotics/cbd31c94-5a83-4d1e-8252-de67a5e594ed"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Faraday Future",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Struggling public EV maker pivoting to robotics; a single intern posting (robotics data operator, El Segundo). Weak brand pull suggests less competition, but evidence is thin.",
+   "sources": [
+    "https://www.businesswire.com/news/home/20260514717453/en/Faraday",
+    "https://job-boards.greenhouse.io/faradayfuture/jobs/7828531003"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Varda Space",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "High-profile in-space manufacturing startup with ~7-10 intern postings (flight software, avionics, mission ops, SRE) at $33/hr plus housing stipend, onsite in El Segundo. Hot brand in a competitive space-startup pool.",
+   "sources": [
+    "https://job-boards.greenhouse.io/vardaspace/jobs/8010159003",
+    "https://job-boards.greenhouse.io/vardaspace/jobs/7660858003"
+   ],
+   "flags": "defense-adjacent: capsule reentry flights used for US Air Force hypersonic testing (not a weapons maker)"
+  },
+  {
+   "company": "RF-SMART",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Jacksonville supply-chain software firm with a multi-department summer program (software dev, support, product strategy, sales) at ~$20/hr. Some postings want junior/senior standing.",
+   "sources": [
+    "https://job-boards.greenhouse.io/rfsmart/jobs/5407206008",
+    "https://simplify.jobs/p/f6330e3a-a8fd-491d-b073-f6c1eee0673a/Financial-Planning-and-Analysis-Internship-Summer-2025"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "NYISO",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "New York grid operator running a structured 12-week paid program in Rensselaer with seminars, field trips and housing stipends ($20-35/hr); has hired 50+ interns full-time. Regional, non-tech employer.",
+   "sources": [
+    "https://www.nyiso.com/internships",
+    "https://job-boards.greenhouse.io/nyisointernships/jobs/5006087007"
+   ],
+   "flags": "none (runs wholesale electricity markets as a nonprofit grid operator; not a trading firm)"
+  },
+  {
+   "company": "Pyrotek",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Spokane industrial-materials manufacturer with several corporate interns (e.g., 2 IT interns for Summer 2026) at ~$22/hr; Summer 2027 PM intern posting. Regional, non-tech.",
+   "sources": [
+    "https://builtin.com/job/intern-information-services-it/8409714",
+    "https://www.pyrotek.com/company-info/careers/JobPosting/743999968863139"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Pilot Company",
+   "level": 1,
+   "confidence": "high",
+   "evidence": "Truck-stop/energy company in Knoxville with a 10-week summer program of ~45 interns (2024), with professional development and leader Q&A sessions. Regional, non-tech.",
+   "sources": [
+    "https://newsroom.pilotcompany.com/pilot-companys-summer-internship-program-is-underway/",
+    "https://jobs.smartrecruiters.com/PilotCompany/744000148575429"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Method",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Design/engineering consultancy (part of GlobalLogic) running a 10-week hybrid Residency open to anyone 18+ with work authorization, including career-switchers, at ~$20/hr. Not Method Financial.",
+   "sources": [
+    "https://www.method.com/residency/",
+    "https://job-boards.greenhouse.io/method/jobs/8208724003"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Fanatics",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Big sports-commerce company; 10-week 2027 program across 12 business areas (Extern), roles mostly product/business; a 2019 Handshake review cited under 100 interns nationally. Popular brand.",
+   "sources": [
+    "https://www.extern.com/post/fanatics-internship-guide",
+    "https://job-boards.greenhouse.io/fanaticscollectibles/jobs/4507819009"
+   ],
+   "flags": "none (sports merch/collectibles; note it also has a sports-betting unit)"
+  },
+  {
+   "company": "Celonis",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Process-mining unicorn; Glassdoor intern difficulty 2.9/5 (11 interviews, mostly Europe). Few US intern postings (Engineering Intern MA, Raleigh value-engineer roles).",
+   "sources": [
+    "https://www.glassdoor.com/Interview/Celonis-Interview-E1307503-RVW99832353.htm",
+    "https://job-boards.greenhouse.io/celonis/jobs/7738530003"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Digital Control",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Kent, WA maker of horizontal-directional-drilling locating equipment; single SWE intern posting. Regional manufacturer, but only one seat.",
+   "sources": [
+    "https://apply.workable.com/digital-control/j/AB9A181560/",
+    "https://trenchlesstechnology.com/trenchless-pioneers-john-mercer/"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "CornerStone Partners",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Charlottesville outsourced-CIO investment firm (~23 staff, multi-billion AUM, part of Focus Financial); one AI/automation intern posting.",
+   "sources": [
+    "https://pitchbook.com/profiles/advisor/42829-48",
+    "https://www.wiseradvisor.com/financial-advisors/virginia/charlottesville/cornerstone-partners/2012968/",
+    "https://csptest2025.applytojob.com/apply/zkjZABQZka/AI-And-Automation-Intern-Summer-2027"
+   ],
+   "flags": "FINANCE/INVESTMENT FIRM: SEC-registered investment adviser / OCIO for endowments"
+  },
+  {
+   "company": "Great Southern Wood Preserving",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "YellaWood maker in Abbeville, AL with an annual multi-role summer internship program (sophomore+ eligible) plus a leadership development track. Regional, non-tech.",
+   "sources": [
+    "https://www.yellawood.com/about-us/careers/summer-internship/",
+    "https://www.tealhq.com/job/purchasing-intern_7ea1a21cadae4e6e1fbbb34050f0e6dfb70c0"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Werner Electric Supply",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Appleton, WI electrical distributor with a structured summer program (mentorship, Lean Six Sigma training, cohort projects) up to ~$19/hr; AI Intern posting for Summer 2027.",
+   "sources": [
+    "https://wellfound.com/jobs/4740704-ai-intern-summer-2027",
+    "https://app.joinhandshake.com/employers/werner-electric-supply-company-33236"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Jewelers Mutual Group",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Neenah, WI insurer that posts many summer intern roles every year (data science, BI, IT, underwriting, marketing) open to undergrads, with program events. Regional, non-tech.",
+   "sources": [
+    "https://www.tealhq.com/job/operations-analyst-intern_7ea1a3d0e83c698f5f729fae4bd72d44acfa8",
+    "https://www.career.com/job/jewelers-mutual/business-intelligence-intern-summer-2026/j202511040725072097401"
+   ],
+   "flags": "insurance company (financial services, not a bank or investment firm); review against the finance rule"
+  },
+  {
+   "company": "Encore",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Event AV/production company with several IT intern roles in Schiller Park, IL (app dev, systems analyst, Oracle ERP) at ~$20/hr. Non-tech employer.",
+   "sources": [
+    "https://jobs.encoreglobal.com/en/job/schiller-park/it-application-development-intern-summer-2026/6228/91567106864",
+    "https://jobs.encoreglobal.com/en/job/schiller-park/it-service-center-global-systems-analyst-intern-summer-2026/6228/88550749728"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Daikin Comfort",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "HVAC maker with a well-established 11-week Waller, TX program across HR, engineering, finance, data and IT, with housing provided. Caveat: postings list graduation dates Dec 2026-May 2028, which may exclude a May 2029 grad.",
+   "sources": [
+    "https://job-boards.greenhouse.io/ripplematchinterns/jobs/8228925002",
+    "https://app.joinhandshake.com/employers/daikin-north-america-222643/reviews"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "GTI Energy",
+   "level": 1,
+   "confidence": "low",
+   "evidence": "Des Plaines, IL energy R&D nonprofit with many summer intern roles at ~$17-28/hr and housing help; some postings prefer final-year or grad students.",
+   "sources": [
+    "https://www.gti.energy/careers/",
+    "https://datamine.purdue.edu/?p=6192"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "iA",
+   "level": 1,
+   "confidence": "low",
+   "evidence": "Ambiguous name: cached postings mix IAT Insurance Group (Raleigh/Milwaukee Workday roles) and iA/Innovation Associates (pharmacy automation, Johnson City NY, 10-week program at $18-26/hr). Both look like regional programs with several intern openings.",
+   "sources": [
+    "https://careers.wassonenterprise.com/companies/ia/jobs/91516703-industrial-engineering-intern",
+    "https://iatinsurancegroup.wd1.myworkdayjobs.com/iat/job/Raleigh-NC/Cyber-Security-Internship_JR100410"
+   ],
+   "flags": "check identity: IAT Insurance Group is an insurer (financial services, not a bank/investment firm)"
+  },
+  {
+   "company": "Melaleuca",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Idaho Falls wellness-products company with recurring software/QA internships, but the 2027 SWE posting requires a 3.75+ GPA and prefers juniors/seniors. Regional, but tight gates.",
+   "sources": [
+    "https://studentcareers-melaleuca.icims.com/jobs/9817/internship-2027---software-development/job",
+    "https://app.joinhandshake.com/employers/melaleuca-106922/reviews"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "FieldPulse",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Dallas field-service SaaS (~220-250 staff, $79M raised incl. $50M Series C) with 3 intern postings (AI, product, data migration). No interview data.",
+   "sources": [
+    "https://dallasinnovates.com/dallas-based-fieldpulse-scores-50m-series-c-as-trade-service-management-market-heads-toward-11-billion/",
+    "https://ats.rippling.com/fieldpulse/jobs/bfade8ef-2509-4042-b400-019fe3a84a7d"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Barry's",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Boutique fitness chain running an 'Undergraduate Summer Scholar' program (data analyst, financial analyst tracks; SQL/Python/Tableau). Listings place it in Miami, while the cached posting says NYC. Non-tech employer, few seats.",
+   "sources": [
+    "https://ats.rippling.com/barrys-careers/jobs/1205224b-cfd0-4b9e-afc1-fc041da94c7f",
+    "https://echojobs.io/job/barry-s-undergraduate-summer-scholar-data-analyst-summer-2026-bdqlp"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Bound",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Ames, IA software startup for high-school/youth athletics with several Summer 2027 intern postings (engineering, QA, UX, PM). Regional, but small company.",
+   "sources": [
+    "https://ats.rippling.com/bound/jobs/f489575d-5484-4c43-9b6d-a9dce9b29bcd",
+    "https://www.interndock.com/internships/bound/engineering-intern-summer-2027-aa167aac-1d1f-4a3d-b018-27906f865446"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Bask Health",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "NYC telehealth-infrastructure startup (~24-40 staff, small seed) posting 12+ remote intern roles at once. The bulk intern hiring points to an easier bar despite the small size.",
+   "sources": [
+    "https://builtin.com/company/bask-health",
+    "https://apply.workable.com/bask-health-1/j/71AEBBCADE/"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "DwyerOmega",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Industrial instrumentation maker (Michigan City IN / Westerville OH) with many intern postings across engineering, software, PM, cyber and ops; engineering roles want 3.0 GPA, PM roles junior/senior.",
+   "sources": [
+    "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4640790",
+    "https://www.career.com/job/dwyeromega/product-management-intern-pressure-force/j202604020010385666743"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Enovation Controls",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Tulsa controls/electronics maker (Helios Technologies segment) with a paid summer program covering mechanical, manufacturing software, embedded ML, sales and services roles; some need 3.0 GPA.",
+   "sources": [
+    "https://simplify.jobs/p/1a958480-016f-41ca-a1ad-fa20d33b115b",
+    "https://www.tealhq.com/job/manufacturing-software-engineer-intern_be62a2d0-a043-4d0b-8d5a-367b81e265c6"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Burns Engineering",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "ENR Top 500 engineering consultancy; SWE intern on the Rail & Transit team in Pittsburgh, a single opening. Non-tech employer.",
+   "sources": [
+    "https://www.burns-group.com/careers/students-and-internships/",
+    "https://www.burns-group.com/careers/current-openings/?gh_jid=4467848009"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "indie Semiconductor",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Public automotive-chip company; intern postings are few (camera host tools); Glassdoor embedded interviews described as generic C/embedded questions; Handshake intern reviews positive.",
+   "sources": [
+    "https://job-boards.greenhouse.io/indiesemiconductor/jobs/5291418007",
+    "https://www.glassdoor.co.in/Interview/indie-Semiconductor-Interview-E1328244-RVW99069490.htm",
+    "https://app.joinhandshake.com/employers/indie-semiconductor-365260/reviews"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Blueprint AI",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Chicago AI-assistant-for-therapists startup (formerly HelloJoy; ~20-55 staff, small funding) with one remote product-engineering intern posting.",
+   "sources": [
+    "https://bouncewatch.com/company/blueprint-2",
+    "https://apply.workable.com/blueprint-health/j/6C902886A5/"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Amperity",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Seattle customer-data-platform company; single SDE intern posting at $55/hr alongside 1 PM and 1 design intern; full-time loops include take-home plus system design.",
+   "sources": [
+    "https://jobs.madrona.com/companies/amperity/jobs/62259733-software-development-engineer-intern-summer-2026",
+    "https://www.interviewquery.com/guides/amperity-software-engineer"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Overland AI",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Seattle builder of autonomous off-road ground vehicles for the US Army and Marine Corps ($142M raised, 100+ staff); single SWE intern posting.",
+   "sources": [
+    "https://www.geekwire.com/2026/overland-ai-raises-100m-to-meet-growing-military-demand-for-autonomous-ground-vehicles/",
+    "https://ats.rippling.com/overland-ai/jobs/37dd9f44-cdb1-4e2e-98c5-800b9b8cb40e"
+   ],
+   "flags": "DEFENSE: prime contractor producing autonomous military ground vehicles for US Army/Marines; review against the weapons rule"
+  },
+  {
+   "company": "Infleqtion",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Quantum computing/sensing company (Boulder, Chicago) with a single quantum software intern posting in Chicago; 10-12 week mentored program. Niche, technical role.",
+   "sources": [
+    "https://builtin.com/job/summer-2026-quantum-software-internship-undergraduate-graduate/8495989",
+    "https://apply.workable.com/coldquanta/j/EB77DE8198/"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Aramco Americas",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "US arm of Saudi Aramco running a Summer Student Program (undergrads, max two summers) with IT, AI/ML and R&D roles in Houston, Detroit and Cambridge. No class size or difficulty data.",
+   "sources": [
+    "https://americas.aramco.com/en/careers/aramco-summer-student-program",
+    "https://aramcoservices.applytojob.com/apply/MdhantU1bV/Information-Technology-2027-Summer-Student-Program"
+   ],
+   "flags": "oil company (not a bank); but some Summer Student departments are commodity trading (Aramco Trading Americas) and venture investing (Aramco Ventures/Prosperity7). Avoid those; IT/R&D roles are fine"
+  },
+  {
+   "company": "Roku",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Public streaming-platform company; Glassdoor rates its SWE intern interview 3/5 on 4 reports, with LC-style coding and depth probing. Only ~5 intern postings (San Jose + UK).",
+   "sources": [
+    "https://www.glassdoor.co.uk/Interview/Roku-Software-Engineer-Internship-Interview-Questions-EI_IE26760.0,4_KO5,33.htm",
+    "https://www.weareroku.com/jobs/8258241"
+   ],
+   "flags": "none"
+  },
+  {
+   "company": "Obsidian Entertainment",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Xbox game studio's Obsidian University program in Irvine ($22-26/hr); a single gameplay-engineer seat. Game-studio internships draw heavy competition.",
+   "sources": [
+    "https://www.obsidian.net/news/obsidian/ou-internship-2025",
+    "https://obsidian.applytojob.com/apply/zxhj1ePGcR/Gameplay-Engineer-2027-Summer-Internship"
+   ],
+   "flags": "none"
   }
  ]
 }
