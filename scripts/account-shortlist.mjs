@@ -22,6 +22,7 @@ const blockers = /past year|non-summer|no us location|grad\/senior|not a swe|har
 const now = Date.now() / 1000; const seen = new Set();
 const out = c.jobs.filter(j => j.lane === 'account' && SW.test(j.title) && !NOT.test(j.title) && !isQuant(j.company, j.title) && !isFinance(j.company) && !DEFENSE.test(j.company) && !applied(j.company))
   .filter(j => !(j.reasons || []).some(r => blockers.test(r)))
+  .filter(j => !/spring|fall|winter/i.test(j.url) || /summer/i.test(j.url))
   .filter(j => j.datePosted && now - j.datePosted < 45 * 86400)
   .filter(j => { const k = j.company.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; })
   .map(j => { const d = rate(j); const k = Object.keys(EST).find(k => j.company.toLowerCase().includes(k)); if (k && !/sourced/.test(d.why)) { d.level = EST[k]; d.label = ['', 'easy', 'easy-medium', 'medium'][EST[k]]; d.why = 'brand-based estimate (unsourced)'; } else if (!/sourced/.test(d.why)) d.why = 'estimate (unsourced): lesser-known company'; return { j, d }; }).filter(x => x.d.level <= 2)
