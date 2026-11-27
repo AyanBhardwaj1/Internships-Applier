@@ -11,8 +11,8 @@ import { rate, makeAppliedMatcher } from './difficulty.mjs';
 import { isQuant } from './rules.mjs';
 import { fetchDescription, checkEligibility } from './eligibility.mjs';
 
-const SOFTWARE = /software|swe\b|sde\b|developer|\bdata\b|machine learning|\bml\b|\bai\b|full[- ]?stack|back[- ]?end|front[- ]?end|platform|cloud|devops|\bsre\b|site reliability|analytics|automation|computer science|web|mobile|ios|android/i;
-const NOT_SOFTWARE = /mechanical|electrical|structural|materials|optical|photonics|aerodynamic|composite|thermal|manufacturing engineer|process engineer|quality engineer|test engineer|field engineer|architectural|civil|chemical|controls engineer|gnc|propulsion|hardware|project engineer|sourcing|service engineer|safety|plumbing|firmware|embedded|recruiting|marketing|sales|accounting|people|product manag|service desk|helpdesk/i;
+const SOFTWARE = /software|swe\b|sde\b|developer|\bdata\b|machine learning|\bml\b|\bai\b|full[- ]?stack|back[- ]?end|front[- ]?end|platform|cloud|devops|\bsre\b|site reliability|analytics|ai automation|software automation|test automation|computer science|web|mobile|ios|android/i;
+const NOT_SOFTWARE = /mechanical|electrical|structural|materials|optical|photonics|aerodynamic|composite|thermal|manufacturing engineer|process engineer|quality engineer|test engineer|field engineer|architectural|civil|chemical|controls engineer|gnc|propulsion|hardware|project engineer|sourcing|service engineer|safety|plumbing|firmware|embedded|recruiting|marketing|sales|accounting|people|product manag|service desk|helpdesk|building automation|automation systems/i;
 
 /** Names already applied to (tracker, Mac data) or queued. */
 function appliedNames() {
