@@ -44,7 +44,9 @@ export async function hunt({ maxNew = 14, freshDays = 45, scan = true, fill = tr
   const picked = [];
   for (const j of pool) {
     if (picked.length >= maxNew) break;
-    let e; try { e = checkEligibility(await fetchDescription(j.url), me); } catch { e = { ok: true, blockers: [] }; }
+    let e, text = null;
+    try { text = await fetchDescription(j.url); e = checkEligibility(text, me); } catch { e = { ok: true, blockers: [] }; }
+    if (text !== null && text.trim().length < 200) { log(`  skip ${j.company}: posting text is empty (likely closed)`); continue; }
     if (!e.ok) { log(`  skip ${j.company}: ${e.blockers.join('; ')}`); continue; }
     const slug = slugify(`${j.company}-${j.title}`).slice(0, 48) + '-' + j.id.split(':').pop().slice(-6);
     writeJSON(path.join(P.queueDir, `${slug}.json`), { slug, id: j.id, company: j.company, title: j.title, url: j.url, applyUrl: applyUrl(j.url), ats: j.ats,
