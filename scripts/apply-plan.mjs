@@ -46,6 +46,7 @@ const card = (it, q) => {
     <div><dt>Resume</dt><dd>${esc(RESUME[q?.resume] || q?.resume || 'SWE')}</dd></div>
   </dl>
   <p class="why">${esc(it.why)}</p>
+  ${it.evidence ? `<p class="evid"><b>Difficulty evidence:</b> ${esc(it.evidence)}</p>` : ''}
   <p class="state ${cls}">${esc(label)}</p>
   ${answers.length ? `<details><summary>${answers.length} prepared answer${answers.length > 1 ? 's' : ''}</summary>${answers.map(([k, v]) => `<div class="qa"><p class="q">${esc(k)}</p><p class="a">${esc(v)}</p><button type="button" class="copy" data-copy="${esc(v)}">Copy</button></div>`).join('')}</details>` : ''}
   ${open.length ? `<div class="open"><p class="q-label">Still needs you</p>${open.map(a => `<p class="q">${esc(a.q)}${a.options?.length ? ` <span class="opts">(${esc(a.options.slice(0, 6).join(' / '))})</span>` : ''}</p>`).join('')}</div>` : ''}
@@ -117,6 +118,7 @@ h1{font-size:1.7rem;margin:0;text-wrap:balance;font-weight:600}
 dl{margin:0;display:grid;gap:2px}
 dl div{display:flex;gap:8px;font-size:.84rem} dt{color:var(--muted);width:56px;flex:none} dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .why{margin:0;font-size:.84rem}
+.evid{margin:0;font-size:.78rem;color:var(--muted)}
 .state{margin:0;font-size:.82rem;padding:6px 8px;border-radius:6px;background:var(--ask-bg)}
 .state.ready{background:var(--easy-bg);color:var(--easy)} .state.warn{background:var(--med-bg);color:var(--med)} .state.bad{background:var(--bad-bg);color:var(--bad)}
 details summary{cursor:pointer;font-size:.85rem;color:var(--accent)}

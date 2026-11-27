@@ -5,6 +5,9 @@ import { ROOT, readJSON } from './util.mjs';
 const cfg = readJSON(path.join(ROOT, 'config', 'difficulty.json'), { levels: {}, defaults: {} });
 export const norm = s => String(s || '').toLowerCase().replace(/&#39;|'/g, '').replace(/,?\s*(inc\.?|llc|corp(oration)?|ltd|co)\.?$/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const LEVEL = new Map();
+// Evidence-based ratings with sources (config/difficulty-sourced.json) win over the hand lists below.
+const SOURCED = new Map((readJSON(path.join(ROOT, 'config', 'difficulty-sourced.json'), { ratings: [] }).ratings || []).map(r => [norm(r.company), r]));
+export const sourced = company => SOURCED.get(norm(company)) || null;
 for (const [lvl, names] of Object.entries(cfg.levels || {})) for (const n of names) LEVEL.set(norm(n), Number(lvl));
 export const LABEL = { 1: 'easy', 2: 'easy-medium', 3: 'medium', 4: 'hard' };
 
@@ -13,6 +16,8 @@ export function rate(job) {
   const c = norm(job.company);
   const hit = LEVEL.get(c) ?? [...LEVEL.entries()].find(([k]) => k.length >= 5 && (c.startsWith(k + ' ') || k.startsWith(c + ' ')))?.[1];
   let level, why;
+  const src = SOURCED.get(c);
+  if (src) return { level: src.level, label: LABEL[src.level], why: `sourced (${src.confidence} confidence)`, sources: src.sources };
   if (hit) { level = hit; why = 'listed in config/difficulty.json'; }
   else if (/research|scientist|phd/i.test(job.title || '')) { level = cfg.defaults.researchTitle || 3; why = 'research-style title'; }
   else if (/ashby/.test(job.ats || '') && /san francisco|\bsf\b|new york|nyc|palo alto|bay area/i.test((job.locations || []).join(' '))) { level = cfg.defaults.ashbyStartup || 2; why = 'SF/NYC startup on Ashby'; }

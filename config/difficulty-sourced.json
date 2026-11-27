@@ -1,0 +1,550 @@
+{
+ "scale": {
+  "1": "easy (PNC)",
+  "2": "easy-medium",
+  "3": "hard: Expedia and above (the Mac file scale); the cloud treats it as medium"
+ },
+ "checked": "2026-11-27",
+ "note": "Evidence-based intern-hiring difficulty with sources. Low-confidence entries rest on thin evidence. Small startups with 1-2 intern postings rate 3.",
+ "ratings": [
+  {
+   "company": "Veolia",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Huge multinational utility/environmental firm that posts interns site by site (an Extern guide counted 16 US Summer 2027 intern postings in four weeks) through a 12-week SEED program; pay starts around $20/hr. No published class size or conversion rate.",
+   "sources": [
+    "https://www.extern.com/post/veolia-internship-guide",
+    "https://careers.veolianorthamerica.com/internships-early-careers/",
+    "https://jobs.smartrecruiters.com/VeoliaEnvironnementSA/744000160896184-manufacturing-software-engineer-intern"
+   ]
+  },
+  {
+   "company": "Mom's Meals",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Regional meal-delivery company running a paid 12-week, multi-department intern program in Ankeny, IA with many separate intern postings. Gates matter more than competition: many postings want juniors or higher, GPA 2.8-3.0+, and some prefer Des Moines/Ames locals.",
+   "sources": [
+    "https://jobs.lever.co/momsmeals/77331b7f-4efc-488d-a6af-584788e3d1b0",
+    "https://jobs.lever.co/momsmeals/ae79f9a3-19de-4a20-981f-8d7a76b034ab"
+   ]
+  },
+  {
+   "company": "Quest Analytics",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Overland Park, KS health-data company with a recurring summer intern program that has multiple SWE openings plus security, data and PM tracks. The real gate is that it requires Kansas City-area residency, and juniors/seniors are preferred.",
+   "sources": [
+    "https://jobs.lever.co/questanalytics/ad0a6e60-cacc-4c33-9793-ca53c67082dc",
+    "https://jobs.lever.co/questanalytics/8e5758b7-6945-4c22-9f89-3d029ca9716f"
+   ]
+  },
+  {
+   "company": "OpenSesame",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Mid-size e-learning company with a small cross-functional remote intern class (SWE, product, sales, marketing, finance) at about $25/hr, so likely only one or two SWE seats. A 2024 Glassdoor SWE-intern report describes a 3-week process; there is little data on difficulty.",
+   "sources": [
+    "https://builtin.com/job/software-engineering-internship-summer-2026/7778289",
+    "https://www.glassdoor.co.uk/Interview/OpenSesame-Interview-E672417-RVW2504286.htm"
+   ]
+  },
+  {
+   "company": "Nexus Cognitive Technologies",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Data-platform startup with 51-200 employees whose other openings are senior (4-7+ yrs). It has a single Data Engineer Intern posting, and I found no intern interview data. Evidence is thin.",
+   "sources": [
+    "https://wellfound.com/jobs/4662992-staff-engineer",
+    "https://jobs.ashbyhq.com/nexus-cognitive/22c64819-67fc-48d0-b206-5b41d370f6a5"
+   ]
+  },
+  {
+   "company": "SCM",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "The Greenhouse board is Stevens Capital Management, a ~47-person quantitative hedge fund in Radnor, PA. Its Quant Research Analyst intern prefers graduate students and asks for regression and R/C++/Python. NOTE: this is a quant firm, which docs/RULES.md excludes.",
+   "sources": [
+    "https://job-boards.greenhouse.io/scmaea/jobs/998317",
+    "https://builtin.com/job/quantitative-research-analyst-internship/3749109"
+   ]
+  },
+  {
+   "company": "Trace3",
+   "level": 2,
+   "confidence": "medium",
+   "evidence": "IT solutions/VAR firm with a structured 12-week 'Tracers' program; its first cohort (2021) was 20 students. Postings generally require junior/senior or master's standing and a 3.0 GPA, so the class-year gate is the main barrier.",
+   "sources": [
+    "https://resources.ripplematch.com/abbie-blackburn-2022-crca-3rd-place-winner?hsLang=en",
+    "https://job-boards.greenhouse.io/trace3/jobs/8274818",
+    "https://www.trace3.com/trace3xperience-interns"
+   ]
+  },
+  {
+   "company": "Firework",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Video-commerce startup with about 270 employees and $235M raised. Its intern roles pay $19-25/hr, and one (AI Content) is limited to seniors and recent grads. I found no intern interview data.",
+   "sources": [
+    "https://jobs.lever.co/fireworkhq/36722fbd-2705-4beb-83aa-1884068eaa09",
+    "https://jobs.lever.co/fireworkhq/30defeef-fd18-4a43-aa77-3462cca3a859",
+    "https://builtin.com/company/firework"
+   ]
+  },
+  {
+   "company": "Clarity Innovations",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Small Herndon, VA contractor serving DoD/IC/federal clients, with a handful of junior SWE and security intern postings. Listings value microservices, CTF/hackathon and professional experience, and defense work suggests citizenship/clearance gates. Little interview data.",
+   "sources": [
+    "https://job-boards.greenhouse.io/clarityinnovates/jobs/5155449007",
+    "https://builtin.com/job/junior-software-engineer-internship/9630089"
+   ]
+  },
+  {
+   "company": "Datacor",
+   "level": 2,
+   "confidence": "medium",
+   "evidence": "Chemical-industry software firm with a remote Summer 2027 technical intern program (SWE, data science, support) that explicitly targets sophomores and juniors. Requires a 3.0 GPA and prefers prior internships; the Data Science track wants MS/PhD with LLM expertise. A remote program draws a national applicant pool.",
+   "sources": [
+    "https://remotejobs.org/remote-jobs/summer-2027-technical-internship-program-datacor",
+    "https://job-boards.greenhouse.io/datacor/jobs/5242412007"
+   ]
+  },
+  {
+   "company": "GenScript",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Large biotech CRO whose US arm runs a summer intern cohort, mostly lab roles at $20-24/hr. Glassdoor intern data is tiny (2 reports, mostly non-US). The AI-agent intern is a one-off software role, so competition for that seat is unknown.",
+   "sources": [
+    "https://www.glassdoor.com/Interview/GenScript-Interview-E273325-RVW101746715.htm",
+    "https://job-boards.greenhouse.io/genscript/jobs/5253581007"
+   ]
+  },
+  {
+   "company": "Crest Industries",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Pineville, LA industrial group with an 'Internships - All Disciplines' program across many business units, including a CIS/CS track. Subsidiary Beta Engineering accepts freshmen through seniors, though some Crest postings target juniors/seniors. It is onsite in central Louisiana, which keeps the applicant pool small.",
+   "sources": [
+    "https://jobs.lever.co/crestoperations/9afdac38-29ca-40be-8bd3-314869633cad",
+    "https://jobs.lever.co/crestoperations/e012721c-e731-483d-a4e3-1a240c48bfbd",
+    "https://www.tealhq.com/job/beta-engineering-summer-2026-internship_7ea1a38fd92619ed975deb3ca7bd2d9676c6d"
+   ]
+  },
+  {
+   "company": "ConductorAI",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Defense/gov AI startup of roughly 20-30 people after a $15M Lux-led Series A, with one SWE intern posting. That posting requires US citizenship and lists an active clearance. A tiny team with likely 1-2 seats points to hard, though there is no direct intern data.",
+   "sources": [
+    "https://venturebeat.com/business/conductorai-raises-15m-to-accelerate-growth-and-cut-through-government-red-tape",
+    "https://jobs.ashbyhq.com/conductorai/d6a1b110-10ad-4b5e-83a0-88c5fd7bc891"
+   ]
+  },
+  {
+   "company": "Eulerity",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "NYC marketing-tech startup with an unusually broad intern slate (13 intern postings on Simplify, including iOS, Android and PM). Many seats help, but I found no Glassdoor intern difficulty data. Evidence is thin.",
+   "sources": [
+    "https://job-boards.greenhouse.io/eulerity/jobs/4671025006",
+    "https://www.glassdoor.com/Interview/LNRD-by-Eulerity-Interview-E2013514-RVW31246190.htm"
+   ]
+  },
+  {
+   "company": "Atoms",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Travis Kalanick's company (formerly CloudKitchens/City Storage Systems), which is known for tough loops. Blind and 1point3acres reports describe concurrency, top-k and system-design screens and rejections over CS fundamentals. The 2027 intern slate includes PhD ML roles.",
+   "sources": [
+    "https://www.teamblind.com/post/has-anyone-interviewed-with-atoms-or-cloudkitchens-6iri5k57",
+    "https://www.1point3acres.com/interview/thread/1110168",
+    "https://job-boards.greenhouse.io/atoms/jobs/8687896002"
+   ]
+  },
+  {
+   "company": "Xona Space Systems",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Venture-backed LEO navigation-satellite startup in Burlingame that pays $30-45/hr and requires ITAR US-person status. It is a small team with a few intern postings per season, and there is no public intern-count or interview data.",
+   "sources": [
+    "https://jobs.ashbyhq.com/xona-space/d3549244-52e2-4894-87f9-99fc8cbe26ab",
+    "https://www.builtinsf.com/job/mechanical-engineering-intern-summer-2027/10183297"
+   ]
+  },
+  {
+   "company": "Instead",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Tiny SF AI-tax startup backed by Conviction, with one onsite SWE intern posting and no class-year gate. A small seed-stage team with one opening means a high applicant-to-seat ratio. There is no interview data.",
+   "sources": [
+    "https://job-boards.greenhouse.io/instead/jobs/7761472003"
+   ]
+  },
+  {
+   "company": "QuEra Computing",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Well-funded neutral-atom quantum computing company (Harvard/MIT roots) with about 13 Boston intern postings. Many require a physics/optics background or prefer PhD students, while software roles (compiler, calibration) still attract strong research-school applicants.",
+   "sources": [
+    "https://job-boards.greenhouse.io/queracomputinginc/jobs/4575253008",
+    "https://job-boards.greenhouse.io/queracomputinginc/jobs/4968207008"
+   ]
+  },
+  {
+   "company": "First Resonance",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "LA manufacturing-software startup (ION Factory OS) of modest size, with occasional SWE, AI and PM intern postings. I found no class-size or interview-difficulty data.",
+   "sources": [
+    "https://jobs.ashbyhq.com/first-resonance/0c88b508-432d-442d-aa5f-486e08aaf5a7",
+    "https://builtin.com/job/ai-engineering-intern/4823381"
+   ]
+  },
+  {
+   "company": "ISO New England",
+   "level": 1,
+   "confidence": "high",
+   "evidence": "Nonprofit grid operator that hosts a sizable class (26 in 2022, 27-29 in other years), with housing stipend and hybrid work. Handshake reviews are positive. The gate is class standing: some roles need Junior or Rising Junior minimums.",
+   "sources": [
+    "https://isonewswire.com/2022/08/19/iso-ne-hosts-class-of-26-interns/",
+    "https://www.iso-ne.com/about/careers/student-opportunities",
+    "https://job-boards.greenhouse.io/studentinternships/jobs/4455610009"
+   ]
+  },
+  {
+   "company": "Interco",
+   "level": 1,
+   "confidence": "high",
+   "evidence": "$150M St. Louis-area recycling/metals trader that posts paid React/IT internships every season at $15/hr with no benefits. It is a low-profile employer with a modest applicant pool.",
+   "sources": [
+    "https://builtin.com/job/paid-internship-software-development-winter-25-26/7413131",
+    "https://jobs.smartrecruiters.com/Interco/744000158581114"
+   ]
+  },
+  {
+   "company": "M3 USA",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Medical market-research/physician-network firm (subsidiary of Japan's M3) with a campus program of 3-6 month internships across its companies. The AI Engineering intern is remote, which widens the pool. I found no interview data.",
+   "sources": [
+    "https://careers.usa.m3.com/campus",
+    "https://jobs.smartrecruiters.com/M3USA/744000148244649"
+   ]
+  },
+  {
+   "company": "Winsupply",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Dayton-area wholesale distributor with a structured summer program (classroom learning, off-site training, capstone). It planned to double to 20 University of Dayton interns in 2022, and recruiting is mostly regional, which keeps competition low.",
+   "sources": [
+    "https://udayton.edu/news/articles/2021/12/winsupply.php",
+    "https://careers.smartrecruiters.com/Winsupply1/internships"
+   ]
+  },
+  {
+   "company": "QuantCo",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Elite ML/stats firm (not a trading shop) whose SWE intern loop has a take-home, a code review and a final round on Python internals and OS. Both Glassdoor intern reports ended with no offer.",
+   "sources": [
+    "https://www.glassdoor.com.au/Interview/QUANTCO-Interview-E3250231-RVW102380538.htm",
+    "https://www.glassdoor.com.au/Interview/QUANTCO-Interview-E3250231-RVW101528499.htm",
+    "https://jobs.lever.co/quantco-/a9862eb3-bbfa-4cdc-862d-ad614f20b1e4"
+   ]
+  },
+  {
+   "company": "Artefact",
+   "level": 2,
+   "confidence": "medium",
+   "evidence": "Data/AI consultancy of about 3,000 staff that is not a big US brand. Its process is consulting-style: HR screen, then fit, business case, market sizing and SQL/data questions, up to 5 rounds. The NYC intern pays $45-55k annualized.",
+   "sources": [
+    "https://www.glassdoor.com/Interview/Artefact-Interview-E1366034-RVW64901439.htm",
+    "https://job-boards.greenhouse.io/artefactnoram/jobs/8958076002"
+   ]
+  },
+  {
+   "company": "Atalanta",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Gov-tech AI startup whose SWE intern pays $100-150k annualized prorated and requires TS/SCI eligibility. Pay that high draws strong applicants, and the company is small. I found no funding, headcount or interview data, so the evidence is thin.",
+   "sources": [
+    "https://jobs.ashbyhq.com/atalanta/52011b21-df9a-4304-81a9-005a79f55335"
+   ]
+  },
+  {
+   "company": "InterSystems",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Established Boston health-data software firm with a structured 12-week SWE intern program and no class-year gate. Glassdoor intern interviews average 2.7/5 difficulty: online tests, a recruiter call, then a program-lead interview.",
+   "sources": [
+    "https://www.glassdoor.com/Interview/InterSystems-Interview-E6282-RVW45998096.htm",
+    "https://job-boards.greenhouse.io/intersystems/jobs/8083103003"
+   ]
+  },
+  {
+   "company": "Astera Labs",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Public AI-connectivity chip company with a dedicated early-career board (about 56 postings, mostly hardware/DV). Glassdoor intern reports describe HR plus two technical rounds (resume deep dive, AWS/RAG/LLM for applied AI). A hot semiconductor brand draws top-school applicants.",
+   "sources": [
+    "https://www.glassdoor.com/Interview/Astera-Labs-Interview-E5113801-RVW102184095.htm",
+    "https://job-boards.greenhouse.io/asteraearlycareer2026/jobs/4605639005"
+   ]
+  },
+  {
+   "company": "RosaicLabs",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Stealth CPU startup incorporated in 2026 with Intel Atom RTL access and senior hires like H. Peter Anvin, and seed funding of about $10M. Its intern posting offers a mentor and capstone but names no dates or class gate. Tiny team, so few seats.",
+   "sources": [
+    "https://www.phoronix.com/news/H-Peter-Anvin-Rosaic-Labs",
+    "https://hothardware.com/news/intel-hands-atom-cpu-tech-to-rosaiclabs",
+    "https://jobs.lever.co/rosaiclabs/740b53d3-dd36-41fb-b49c-ab7f97505aa8"
+   ]
+  },
+  {
+   "company": "Pattern",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Lehi, UT e-commerce firm that recruits heavily on campus. Glassdoor intern reports describe a screen plus a short interview with FizzBuzz/SQL and behavioral questions, and offers within about 1-2 weeks; one rated difficulty 3/5.",
+   "sources": [
+    "https://www.glassdoor.com/Interview/Pattern-Interview-E1775888-RVW103235898.htm",
+    "https://www.glassdoor.com/Interview/Pattern-Interview-E1775888-RVW71541244.htm",
+    "https://jobs.lever.co/pattern/48945dce-b5ef-43cd-9d85-f8b26ce5b43e"
+   ]
+  },
+  {
+   "company": "E-Space",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Greg Wyler's satellite-constellation company, building an Arlington, TX factory, runs a 2027 summer program with software/embedded tracks and no class gate. Simplify shows flat headcount, and I found no intern-count or interview data.",
+   "sources": [
+    "https://jobs.lever.co/espace/296ec3b9-550d-440a-a2c4-1e8fc6dd648b",
+    "https://simplify.jobs/c/E-Space"
+   ]
+  },
+  {
+   "company": "Domino Data Lab",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Mid-size MLOps platform with a 'Campus Recruiting 2027' SWE intern (grad Spring 2028 or later). Glassdoor SWE data (6 reports, mostly full-time) is mixed: troubleshooting-style technicals and a somewhat disorganized process. I found no intern-specific data.",
+   "sources": [
+    "https://job-boards.greenhouse.io/dominodatalab/jobs/7992560",
+    "https://www.glassdoor.ca/Interview/Domino-Data-Lab-Software-Engineer-Interview-Questions-EI_IE969972.0,15_KO16,33.htm"
+   ]
+  },
+  {
+   "company": "OneRobot",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Tiny SF robotics-ML startup (world models and an evaluation platform) paying $6-8k/month. It wants strong PyTorch and BS/MS/PhD students in ML or robotics. A small team plus high pay means many applicants per seat.",
+   "sources": [
+    "https://www.employbl.com/jobs/machine-learning-intern-one-robot-1647647"
+   ]
+  },
+  {
+   "company": "Gritt",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Solar-construction robotics startup of about 14-21 people that came out of stealth in July 2026 with a $26M Series A (Obvious, USV, First Round). Its interns cover perception, planning and ML infra. A very small team means few seats.",
+   "sources": [
+    "https://techcrunch.com/2026/07/21/gritt-exits-stealth-with-34-million-for-robots-to-build-solar-plants-then-everything-else",
+    "https://builtin.com/company/gritt-robotics"
+   ]
+  },
+  {
+   "company": "Bild AI",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "YC W25 construction-blueprint AI startup; YC lists 5 employees. With a team that small, the AI/SWE intern is likely one or two seats, and founders describe 'really difficult technical challenges'.",
+   "sources": [
+    "https://ycombinator.com/companies/bild-ai",
+    "https://www.workatastartup.com/jobs/80596"
+   ]
+  },
+  {
+   "company": "Bot Auto",
+   "level": 2,
+   "confidence": "low",
+   "evidence": "Houston L4 autonomous-trucking company with several intern postings (autonomy platform, ops platforms, AI agents, full stack, MS/PhD deep learning). Postings ask for solid DS&A. Multiple seats and a Houston base help, but there is no interview data.",
+   "sources": [
+    "https://job-boards.greenhouse.io/botauto/jobs/5182922008",
+    "https://builtin.com/job/intern-software-engineer-operation-platforms/9611768"
+   ]
+  },
+  {
+   "company": "CTGT",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "AI-interpretability startup with a $7.2M Gradient-led seed and only a handful of engineers. It has one SWE intern posting. Tiny team and AI hype mean few seats and many applicants.",
+   "sources": [
+    "https://techcrunch.com/2024/10/29/ctgt-aims-to-make-ai-models-safer/",
+    "https://jobs.ashbyhq.com/ctgt/f657c2f5-125e-42b6-a68a-646bbea3d155"
+   ]
+  },
+  {
+   "company": "Kos AI",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "SF 'virtual finance employee' startup founded in 2025 with about 30 people and $12M from 8VC/XYZ. The SWE intern is in-person and works with the founding engineers. Small team, few seats.",
+   "sources": [
+    "https://wellfound.com/jobs/4497051-software-engineer-intern",
+    "https://builtin.com/company/kos-ai"
+   ]
+  },
+  {
+   "company": "Auctor",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "NYC enterprise-AI startup of about 30-40 people with a $20M Sequoia-led Series A (Apr 2026), where full-time SWE pays $175-290k. A small, highly paid, Sequoia-backed team typically takes very few interns.",
+   "sources": [
+    "https://thenextweb.com/news/auctor-20m-sequoia-ai-enterprise-software-implementation",
+    "https://simplify.jobs/c/Auctor"
+   ]
+  },
+  {
+   "company": "AfterQuery",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "YC W25 AI-training-data startup of about 20-30 people with several intern listings (SWE $5-7.5k/mo, ML research, strategy). It hires interns regularly, but the pay and hype draw top applicants.",
+   "sources": [
+    "https://www.ycombinator.com/companies/afterquery/jobs/6a7szXP-software-engineer-intern",
+    "https://www.workatastartup.com/jobs/75196"
+   ]
+  },
+  {
+   "company": "Espa",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "Ambiguous: two tiny SF startups appear under this name (Espa Labs, agentic AI; Espa AI, an exec assistant founded in 2026). Either way it is a seed-stage team with one SWE intern posting. Evidence is very thin.",
+   "sources": [
+    "https://builtin.com/job/software-engineer-intern/10574667",
+    "https://simplify.jobs/p/458415d1-7c6f-417e-9299-30a80dcdf88b"
+   ]
+  },
+  {
+   "company": "Bandwidth",
+   "level": 1,
+   "confidence": "medium",
+   "evidence": "Public Raleigh CPaaS company with a large structured program (many team-specific SWE intern postings each summer, plus exec speaker series). Glassdoor intern reports (2020-21) describe a recruiter call plus behavioral questions and an 'easy' interview.",
+   "sources": [
+    "https://www.bandwidth.com/internship/",
+    "https://www.glassdoor.com/Interview/Bandwidth-Interview-E31205-RVW31417322.htm",
+    "https://job-boards.greenhouse.io/bandwidth/jobs/8414452"
+   ]
+  },
+  {
+   "company": "SambaNova",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "AI-chip unicorn whose early-career loops (via campus recruiting) ran up to 5 technical rounds on DS&A (graphs/BFS), deep learning and PyTorch internals. I found no 2027 intern posting in the caches.",
+   "sources": [
+    "https://www.glassdoor.ca/Interview/SambaNova-Software-Engineer-Machine-Learning-Interview-Questions-EI_IE3253608.0,9_KO10,44.htm",
+    "https://www.glassdoor.com/Interview/SambaNova-Interview-E3253608-RVW98589003.htm"
+   ]
+  },
+  {
+   "company": "Lucid Motors",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Well-known public EV brand with about 18 intern postings and a 12-week program. Glassdoor intern loops range from a recruiter plus a behavioral HM round to coding/OOD screens, with timelines up to 5 months. The brand draws a very large applicant pool.",
+   "sources": [
+    "https://www.glassdoor.com/Interview/Lucid-Motors-Interview-E698305-RVW43165612.htm",
+    "https://job-boards.greenhouse.io/lucidmotors/jobs/4486807007"
+   ]
+  },
+  {
+   "company": "General Matter",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Founders Fund-backed uranium-enrichment startup of about 17-18 people, with a $900M DOE award and reportedly raising at a $2B valuation. A tiny elite team with a new intern slate means very few seats.",
+   "sources": [
+    "https://builtin.com/company/general-matter-inc",
+    "https://www.bloomberg.com/news/articles/2025-04-14/peter-thiel-joins-board-of-enriched-uranium-startup-general-matter",
+    "https://job-boards.greenhouse.io/generalmatter/jobs/5377118008"
+   ]
+  },
+  {
+   "company": "Western Digital",
+   "level": 2,
+   "confidence": "medium",
+   "evidence": "Large storage company with many intern postings (about 21 on Simplify) and no class-year gate on the SWE intern. Older Glassdoor intern reviews call it easy or average (basic C), but a 2026 report describes an HR call, an HM round and 3-5 panels.",
+   "sources": [
+    "https://www.glassdoor.com/Interview/WD-Interview-E1067-RVW36094124.htm",
+    "https://jobs.smartrecruiters.com/WesternDigital/744000160975819"
+   ]
+  },
+  {
+   "company": "Formulary Financial",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "NYC AI fund-administration startup founded in 2025 with a $4.6M Khosla-led seed and 1-50 staff. One SWE intern posting at a tiny team means few seats. I found no interview data.",
+   "sources": [
+    "https://fortune.com/2026/01/20/khosla-formulary-private-fund-administration-venture-capital-private-equity-seed-round/",
+    "https://jobs.ashbyhq.com/formulary/bbc4fef5-3cff-4879-89bc-65aba1214b04"
+   ]
+  },
+  {
+   "company": "CAMS",
+   "level": 1,
+   "confidence": "low",
+   "evidence": "Consolidated Asset Management Services, a Houston power-plant asset-management firm (not a tech brand), posts several interns each summer. The APM predictive-analytics intern prefers a 3.5 GPA. I found no interview data.",
+   "sources": [
+    "https://jobs.lever.co/camstex/b4aac4f1-7f7e-4851-948b-bb61a30bc4d9",
+    "https://builtin.com/company/cams"
+   ]
+  },
+  {
+   "company": "Bosch",
+   "level": 2,
+   "confidence": "medium",
+   "evidence": "Bosch USA hires hundreds of interns a year, and Glassdoor's 26 intern interviews show a typical HR, one-on-one and skills-test process taking about 28 days. But the cached postings are research roles (time-series foundation models, agentic AI R&D, 'Graduate Intern') that skew MS/PhD, so those specific seats are harder.",
+   "sources": [
+    "https://www.comparably.com/companies/bosch-usa/internship-program",
+    "https://www.glassdoor.com/Interview/Bosch-Interview-E4293-RVW104527589.htm",
+    "https://jobs.smartrecruiters.com/BoschGroup/744000157483412"
+   ]
+  },
+  {
+   "company": "Ellipsis Labs",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Profitable NYC DeFi/trading-infrastructure startup (Phoenix on Solana) whose 2027 SWE interns earn about $10k/mo. Postings want strong CS fundamentals, with Rust/TS and trading interest preferred. Small team, high pay. Check it against the no-quant/HFT rule.",
+   "sources": [
+    "https://builtin.com/job/software-engineer-2027-interns/8882023",
+    "https://jobs.ashbyhq.com/ellipsislabs/02136b22-35b1-4b3d-8bef-567c3380a849"
+   ]
+  },
+  {
+   "company": "Veeva Systems",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Large public life-sciences SaaS brand. Glassdoor reports a proctored LeetCode-medium (sometimes medium-hard, Java) assessment and then a team day of 4 interviews. Glassdoor rates the related Associate SE interview 3/5, and several candidates were rejected after interviews they felt went well.",
+   "sources": [
+    "https://www.glassdoor.co.in/Interview/Veeva-Systems-Associate-Software-Engineer-Interview-Questions-EI_IE459351.0,13_KO14,41.htm",
+    "https://www.glassdoor.com/Interview/Veeva-Systems-Interview-E459351-RVW92698289.htm"
+   ]
+  },
+  {
+   "company": "Pacific Fusion",
+   "level": 3,
+   "confidence": "medium",
+   "evidence": "Fusion startup with over $900M raised and a broad paid intern slate ($38-48/hr plus equity). Most postings ask for junior or senior standing, and in-person Bay Area or NM work for at least 10 weeks. Heavy funding and pay attract top applicants.",
+   "sources": [
+    "https://jobs.generalcatalyst.com/companies/pacific-fusion-2/jobs/92777444-summer-2027-internship-software-engineering",
+    "https://job-boards.greenhouse.io/pacificfusion/jobs/4505668009"
+   ]
+  },
+  {
+   "company": "OpusClip",
+   "level": 3,
+   "confidence": "low",
+   "evidence": "SoftBank-backed AI video startup of about 110-150 people (valued at $215M in 2025). Its open intern roles are AI PM and AI research, each likely a single seat. I found no intern interview data.",
+   "sources": [
+    "https://www.aol.com/news/ai-video-startup-opusclip-raises-160002794.html",
+    "https://jobs.ashbyhq.com/opusclip/5875cb24-d27e-4f79-bc2d-a664f5f02298"
+   ]
+  }
+ ]
+}
