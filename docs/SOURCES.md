@@ -3,6 +3,9 @@
 | Source | What | How often | Notes |
 |---|---|---|---|
 | SimplifyJobs Summer 2027 list | Most US internship postings | every scan | `src/scan.mjs` |
+| zshah101 auto-updated list | Exact posting dates | every scan | `src/scan.mjs` (`fromZshah`) |
+| speedyapply 2027 SWE list | Direct posting links with posting age (Workday/iCIMS rows go to the "your call" list) | every scan | `src/scan.mjs` (`fromSpeedy`) |
+| vanshb03 Summer 2027 list | Company names only: its go.vansh.nyc short links are blocked in the cloud, so the Mac opens them | by hand | — |
 | Company job boards (Greenhouse / Lever / Ashby) | Direct postings for companies in `config/boards.json` | `scan --boards` | |
 | **zero2sudo Notion** | "IMPORTANT 2026 JOB LINKS AND EVENTS" table on his public Notion page | every scan and brief | Read through Notion's public page API. Job rows go through the normal rules; events show in the brief. The table was last edited 2026-02-06, so it may stay quiet. |
 | **Direct Consideration newsletter** | Near-daily roundup that tracks zero2sudo's story drops | every brief | Its pages block automated readers, so the cloud only lists new issues from the public sitemap. Ayan opens them, or the Mac reads one in his normal browser when he asks. |
