@@ -72,6 +72,10 @@ const macOnly = (plan.macOnly || []).length ? `<section class="batch" id="mac-on
   <div class="bhead"><h2>Mac-only roles</h2><p>The cloud can't open these forms (company career sites), so nothing is pre-filled. Easy and newest first; still 7 tabs at a time. Skip any that force you to create an account.</p></div>
   <div class="grid">${plan.macOnly.map(b => `<article class="job" data-diff="${esc(b.diff)}"><header><div class="head"><h3>${esc(b.company)}</h3><p class="role">${esc(b.title)}</p></div><span class="chip ${esc(b.diff)}">${DLABEL(b.diff)}</span></header><dl><div><dt>Posted</dt><dd>${esc(b.posted || 'date not listed')}${fresh(b.posted)}</dd></div><div><dt>Where</dt><dd>${esc(b.location || '—')}</dd></div><div><dt>Site</dt><dd>${esc(b.host || '')}</dd></div></dl><p class="why">${esc(b.account || '')}</p>${b.evidence ? `<p class="evid"><b>Difficulty evidence:</b> ${esc(b.evidence)}</p>` : ''}<a class="go" href="${esc(b.url)}" target="_blank" rel="noopener">Open posting</a></article>`).join('\n')}</div>
 </section>` : '';
+const accountOnly = (plan.accountOnly || []).length ? `<section class="batch" id="account-only">
+  <div class="bhead"><h2>Needs an account (your call)</h2><p>Your rules skip sites that make you create an account (Workday, iCIMS, Oracle, Avature, Eightfold). These are the best ones of that kind, easy and newest first; difficulty here is an estimate, not sourced. Nothing is filled. Tell the Mac "account ones OK" if you want them.</p></div>
+  <div class="grid">${plan.accountOnly.map(b => `<article class="job" data-diff="${esc(b.diff)}"><header><div class="head"><h3>${esc(b.company)}</h3><p class="role">${esc(b.title)}</p></div><span class="chip ${esc(b.diff)}">${DLABEL(b.diff)}</span></header><dl><div><dt>Posted</dt><dd>${esc(b.posted)}${fresh(b.posted)}</dd></div><div><dt>Where</dt><dd>${esc(b.location || '—')}</dd></div><div><dt>Site</dt><dd>${esc(b.site)}</dd></div></dl><p class="evid">${esc(b.why)}</p><a class="go" href="${esc(b.url)}" target="_blank" rel="noopener">Open posting</a></article>`).join('\n')}</div>
+</section>` : '';
 const html = `<title>Apply Batches</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -146,6 +150,7 @@ details summary{cursor:pointer;font-size:.85rem;color:var(--accent)}
   </div>
   ${body}
   ${macOnly}
+  ${accountOnly}
   ${backup}
 </div>
 <script>

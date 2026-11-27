@@ -18,7 +18,7 @@ export const QUANT_FIRMS = [
 ];
 // Banks / finance firms: scrape-only, needs his explicit OK before filling (his rule). Fintech product cos are fine.
 export const FINANCE_FIRMS = [
-  'iconiq capital', 'iconiqhandshake', 'iconiq', 'ep wealth advisors', 'stepstone group', 'icapital network', 'icapital', 'best egg',
+  'iconiq capital', 'iconiqhandshake', 'iconiq', 'cantor fitzgerald', 'first bank & trust', 'first bank and trust', 'sallie mae', 'gm financial', 'cme group', 'transunion', 'rocket companies', 'state of wisconsin investment board', 'state of wisconsin investment', 'the federal reserve system', 'federal reserve', 's&p global', 'baird', 'robert w. baird', 'chatham financial', 'ep wealth advisors', 'stepstone group', 'icapital network', 'icapital', 'best egg',
   'wells fargo', 'goldman sachs', 'morgan stanley', 'jpmorgan', 'jp morgan', 'bank of america', 'citi', 'citigroup', 'barclays',
   'deutsche bank', 'ubs', 'credit suisse', 'hsbc', 'bnp paribas', 'nomura', 'mizuho', 'td securities', 'rbc', 'bmo', 'cibc',
   'scotiabank', 'blackrock', 'vanguard', 'fidelity', 'charles schwab', 'state street', 'bny', 'northern trust', 'pimco',
