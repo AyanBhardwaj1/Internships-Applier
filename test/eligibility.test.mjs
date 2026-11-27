@@ -37,4 +37,12 @@ t('difficulty levels and loose applied-company matching', () => {
   const m = makeAppliedMatcher(['SharkNinja', 'HP IQ', 'Red Wing Shoe']);
   assert.ok(m('sharkninjaoperatingllc') && m('hpiq') && m('Red Wing Shoe Company') && !m('Arcesium'));
 });
+t('off-cycle terms and early start dates are blocked; summer stays open', () => {
+  const me = { gradYear: 2029, gradMonth: 5, classYear: 'Freshman', classYears: ['Freshman', 'Sophomore', 'Junior'] };
+  assert.ok(!checkEligibility('We are looking for interns for Fall or Winter (September 2026 - December 2026).', me).ok);
+  assert.ok(!checkEligibility('Spring 2027 co-op in Erie, PA.', me).ok);
+  assert.ok(!checkEligibility('The internship is 12 weeks, starting no later than May 3, 2027.', me).ok);
+  assert.ok(checkEligibility('Summer interns start by May 26. Fall 2026 co-op roles are posted separately.', me).ok);
+  assert.ok(checkEligibility('This is a Summer 2027 internship for 12 weeks.', me).ok);
+});
 console.log(`eligibility tests: ${n} passed`);

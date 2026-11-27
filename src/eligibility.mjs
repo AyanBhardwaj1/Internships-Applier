@@ -55,6 +55,14 @@ export function checkEligibility(text, me = { gradYear: 2029, gradMonth: 5, clas
     const coop = sent.match(/\b(beginning|starting|start)\b[^.]{0,30}\b(january|february|march|september|fall|spring)\b[^.]{0,20}20\d\d/i);
     if (coop && !/summer|may|june/i.test(coop[0]) && !/interview|application|offer|recruit/i.test(sent)) { blockers.push(`Starts ${coop[0].trim().slice(0, 60)} (not summer)`); break; }
   }
+  // "looking for interns for Fall or Winter", "Spring 2027 co-op" with no summer option anywhere in the posting.
+  const offTerm = t.match(/\b(interns?|internships?|co-?ops?)\b[^.]{0,25}\bfor (the )?(fall|winter|spring)( or (fall|winter|spring))?\b|\b(fall|winter|spring) 20(2[6-9])\b[^.]{0,15}\b(internship|intern|co-?op|cohort|term)\b/i);
+  if (offTerm && !/\bsummer\b/i.test(t)) blockers.push(`Term is ${offTerm[0].trim().slice(0, 60)} (no summer option)`);
+  // "start no later than May 3": before a UT Austin spring term ends (mid-May), a start-date clash.
+  const early = t.match(/\bstart(ing)?\b[^.]{0,25}\b(no later than|by|before)\s+(april|may)\s+(\d{1,2})\b/i);
+  if (early && (/april/i.test(early[3]) || Number(early[4]) < 15)) blockers.push(`Must start ${early[0].trim().slice(0, 50)} (before his spring term ends)`);
+  // "strong interest in a full-time role in 2027 or 2028" points at a 2027/2028 graduation.
+  if (/full[- ]time (software engineering |engineering )?(role|position|opportunit\w+)[^.]{0,20}\bin 20(2[6-8])( or 20(2[6-8]))?\b/i.test(t)) notes.push('Wants a full-time hire in 2027/2028 (graduation likely expected by then); check');
   if (/\bare you (currently )?a (rising )?senior\b|have you completed your junior year|entering your senior year/i.test(t) && !(me.classYears || [me.classYear]).includes('Senior')) blockers.push('Form asks for seniors / completed junior year');
   if (/close[sd]?|deadline|accepting applications[^.]{0,40}until/i.test(t)) {
     const m = t.match(/(accepting applications|applications? (are )?(open|accepted|reviewed))[^.]{0,80}\b(until|through|by|between|close|deadline)\b[^.]{0,40}/i); if (m) notes.push(m[0].trim().slice(0, 110));
